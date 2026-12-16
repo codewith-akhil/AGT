@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SellerDashboardShell } from '../components/SellerDashboardShell'
 import { useCurrency } from '../context/CurrencyContext'
-import { fetchSellerAccountProfile, fetchSellerKycSubmission } from '../lib/sellerKyc'
+import { fetchSellerAccountProfile } from '../lib/sellerKyc'
 import {
   computeSellerProductCatalogueStats,
   fetchSellerProductCatalogue,
@@ -52,7 +52,6 @@ export function SellerDashboardPage() {
   const { formatListingPrice } = useCurrency()
   const [workflow, setWorkflow] = useState<SellerWorkflowState | null>(null)
   const [profile, setProfile] = useState({ businessName: '', email: '' })
-  const [payoutConnected, setPayoutConnected] = useState(false)
   const [productStats, setProductStats] = useState({ liveProducts: 0, lowStock: 0, outOfStock: 0 })
   const [loading, setLoading] = useState(true)
 
@@ -62,23 +61,15 @@ export function SellerDashboardPage() {
     Promise.all([
       fetchSellerWorkflow(),
       fetchSellerAccountProfile(),
-      fetchSellerKycSubmission(),
       fetchSellerProductCatalogue(),
     ])
-      .then(([workflowState, accountProfile, kycSubmission, catalogue]) => {
+      .then(([workflowState, accountProfile, catalogue]) => {
         if (!active) return
 
         setWorkflow(workflowState)
         if (accountProfile) {
           setProfile({ businessName: accountProfile.businessName, email: accountProfile.email })
         }
-        setPayoutConnected(
-          Boolean(
-            kycSubmission?.bankName?.trim()
-              && kycSubmission?.accountNumber?.trim()
-              && kycSubmission?.ifscSwift?.trim(),
-          ),
-        )
         setProductStats(computeSellerProductCatalogueStats(catalogue))
       })
       .finally(() => {
@@ -194,12 +185,6 @@ export function SellerDashboardPage() {
               <strong>Business profile</strong>
               <StatusPill tone={profile.businessName ? 'success' : 'muted'}>
                 {profile.businessName || 'Not provided'}
-              </StatusPill>
-            </div>
-            <div>
-              <strong>Payout method</strong>
-              <StatusPill tone={payoutConnected ? 'success' : 'pending'}>
-                {payoutConnected ? 'Connected' : 'Not connected'}
               </StatusPill>
             </div>
           </div>

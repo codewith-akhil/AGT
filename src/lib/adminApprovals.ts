@@ -7,18 +7,10 @@ export type KycQueueItem = {
   businessType: string
   businessName: string
   businessAddress: string
-  taxId: string | null
-  accountHolderName: string
-  bankName: string
-  accountNumber: string
-  ifscSwift: string
   submittedAt: string
   reviewedAt: string | null
   rejectionReason: string | null
   sellerEmail: string
-  signupBusinessName: string
-  countryName: string
-  phone: string
 }
 
 type MutationResult = { ok: true } | { ok: false; message: string }
@@ -56,12 +48,7 @@ export type RejectionTemplate = {
 export type KycDetail = {
   submission: Record<string, unknown>
   sellerEmail: string
-  signupBusinessName: string
-  countryName: string
-  phone: string
   documents: Array<{
-    documentType: string
-    documentSlot?: number
     storagePath: string
     fileName: string
     mimeType: string
@@ -119,18 +106,10 @@ export async function fetchKycQueue(status?: string): Promise<FetchKycQueueResul
     businessType: String(row.business_type),
     businessName: String(row.business_name),
     businessAddress: String(row.business_address),
-    taxId: row.tax_id ? String(row.tax_id) : null,
-    accountHolderName: String(row.account_holder_name),
-    bankName: String(row.bank_name),
-    accountNumber: String(row.account_number),
-    ifscSwift: String(row.ifsc_swift),
     submittedAt: String(row.submitted_at),
     reviewedAt: row.reviewed_at ? String(row.reviewed_at) : null,
     rejectionReason: row.rejection_reason ? String(row.rejection_reason) : null,
     sellerEmail: String(row.seller_email),
-    signupBusinessName: String(row.signup_business_name),
-    countryName: String(row.country_name),
-    phone: String(row.phone),
   })),
   }
 }
@@ -253,14 +232,9 @@ export async function fetchAdminKycDetail(userId: string): Promise<KycDetail | n
   return {
     submission: (payload.submission as Record<string, unknown>) ?? {},
     sellerEmail: String(payload.sellerEmail ?? ''),
-    signupBusinessName: String(payload.signupBusinessName ?? ''),
-    countryName: String(payload.countryName ?? ''),
-    phone: String(payload.phone ?? ''),
     documents: documents.map((row) => {
       const doc = row as Record<string, unknown>
       return {
-        documentType: String(doc.documentType ?? ''),
-        documentSlot: doc.documentSlot != null ? Number(doc.documentSlot) : undefined,
         storagePath: String(doc.storagePath ?? ''),
         fileName: String(doc.fileName ?? ''),
         mimeType: String(doc.mimeType ?? ''),

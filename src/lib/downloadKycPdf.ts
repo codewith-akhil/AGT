@@ -26,8 +26,7 @@ function field(label: string, value: string) {
 }
 
 export function downloadKycVerificationPdf(item: KycQueueItem, detail: KycDetail | null) {
-  const submission = detail?.submission ?? {}
-  const sellerName = item.businessName || item.signupBusinessName || item.sellerEmail || 'Seller'
+  const sellerName = item.businessName || item.sellerEmail || 'Seller'
   const status = item.status.replaceAll('_', ' ').toUpperCase()
   const reviewedLine =
     item.status === 'approved' || item.status === 'rejected'
@@ -58,26 +57,12 @@ export function downloadKycVerificationPdf(item: KycQueueItem, detail: KycDetail
     <p><strong>Status:</strong> <span class="status">${escapeHtml(status)}</span></p>
     ${reviewedLine}
   </div>
-  <h2>Personal details</h2>
-  <table>
-    ${field('Full name', String(submission.contact_full_name ?? sellerName))}
-    ${field('Email', item.sellerEmail || detail?.sellerEmail || '')}
-    ${field('Mobile', String(submission.contact_phone ?? item.phone ?? ''))}
-    ${field('Country', item.countryName || detail?.countryName || '')}
-  </table>
   <h2>Business details</h2>
   <table>
     ${field('Business name', item.businessName)}
     ${field('Business type', item.businessType)}
     ${field('Business address', item.businessAddress)}
-    ${field('Tax ID / GST', item.taxId ?? '')}
-  </table>
-  <h2>Account details</h2>
-  <table>
-    ${field('Account holder', item.accountHolderName)}
-    ${field('Bank name', item.bankName)}
-    ${field('Account number', item.accountNumber)}
-    ${field('IFSC / SWIFT', item.ifscSwift)}
+    ${field('Email', item.sellerEmail || detail?.sellerEmail || '')}
   </table>
   ${
     item.status === 'rejected' && item.rejectionReason

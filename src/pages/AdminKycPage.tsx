@@ -24,23 +24,15 @@ function queueItemFromDetail(userId: string, detail: KycDetail): KycQueueItem {
     businessType: String(submission.business_type ?? ''),
     businessName: String(submission.business_name ?? ''),
     businessAddress: String(submission.business_address ?? ''),
-    taxId: submission.tax_id ? String(submission.tax_id) : null,
-    accountHolderName: String(submission.account_holder_name ?? ''),
-    bankName: String(submission.bank_name ?? ''),
-    accountNumber: String(submission.account_number ?? ''),
-    ifscSwift: String(submission.ifsc_swift ?? ''),
     submittedAt: String(submission.submitted_at ?? ''),
     reviewedAt: submission.reviewed_at ? String(submission.reviewed_at) : null,
     rejectionReason: submission.rejection_reason ? String(submission.rejection_reason) : null,
     sellerEmail: detail.sellerEmail,
-    signupBusinessName: detail.signupBusinessName,
-    countryName: detail.countryName,
-    phone: detail.phone,
   }
 }
 
 function sellerDisplayName(item: KycQueueItem) {
-  return item.businessName || item.signupBusinessName || item.sellerEmail
+  return item.businessName || item.sellerEmail
 }
 
 export function AdminKycPage() {
@@ -106,9 +98,8 @@ export function AdminKycPage() {
       const urls: Record<string, string> = {}
       await Promise.all(
         nextDetail.documents.map(async (doc) => {
-          const key = doc.documentSlot ? `${doc.documentType}:${doc.documentSlot}` : doc.documentType
           const url = await getSignedStorageUrl('seller-kyc', doc.storagePath)
-          if (url) urls[key] = url
+          if (url) urls[doc.storagePath] = url
         }),
       )
       setDocumentUrls(urls)

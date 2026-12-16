@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import type { KycDocumentSlot, KycDocumentType } from '../../lib/sellerKyc'
 import { getSignedStorageUrl } from '../../lib/sellerStorage'
 
 type KycUploadFieldProps = {
   label: string
   required?: boolean
   previewShape?: 'portrait' | 'document'
-  documentType: KycDocumentType
-  documentSlot: KycDocumentSlot
   fileName?: string
   mimeType?: string | null
   storagePath?: string

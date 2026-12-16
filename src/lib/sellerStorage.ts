@@ -11,7 +11,7 @@ function sanitizeFileName(fileName: string) {
   return fileName.replace(/[^a-zA-Z0-9._-]/g, '_')
 }
 
-const ALLOWED_KYC_TYPES = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'application/pdf'])
+const ALLOWED_KYC_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'application/pdf'])
 const MAX_KYC_BYTES = 10 * 1024 * 1024
 
 export function validateKycDocumentFile(file: File): string | null {
@@ -26,9 +26,7 @@ export function validateKycDocumentFile(file: File): string | null {
 }
 
 export async function uploadKycDocument(
-  documentType: string,
   file: File,
-  documentSlot = 1,
 ): Promise<UploadResult> {
   if (!supabase) {
     return { ok: false, message: 'Supabase is not configured.' }
@@ -41,7 +39,7 @@ export async function uploadKycDocument(
   }
 
   const safeName = sanitizeFileName(file.name)
-  const storagePath = `${user.id}/${documentType}/slot-${documentSlot}/${Date.now()}-${safeName}`
+  const storagePath = `${user.id}/address-proof/${Date.now()}-${safeName}`
 
   const { error } = await supabase.storage.from(KYC_BUCKET).upload(storagePath, file, {
     upsert: true,

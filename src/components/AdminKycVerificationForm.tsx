@@ -1,9 +1,3 @@
-import { Link } from 'react-router-dom'
-import {
-  formatKycAddress,
-  formatKycDocumentLabel,
-  KYC_POLICY_ACCEPTANCE_ITEMS,
-} from '../lib/sellerKyc'
 import { downloadKycVerificationPdf } from '../lib/downloadKycPdf'
 import type { KycDetail, KycQueueItem } from '../lib/adminApprovals'
 
@@ -14,39 +8,6 @@ type AdminKycVerificationFormProps = {
   loading?: boolean
   onApprove?: () => void
   onReject?: () => void
-}
-
-function documentPreviewKey(documentType: string, documentSlot?: number) {
-  return documentSlot ? `${documentType}:${documentSlot}` : documentType
-}
-
-function readSubmissionAddress(
-  submission: Record<string, unknown>,
-  prefix: 'individual' | 'business',
-) {
-  if (prefix === 'individual') {
-    return formatKycAddress({
-      streetAddress: String(submission.street_address ?? ''),
-      addressLine2: String(submission.address_line_2 ?? ''),
-      city: String(submission.city ?? ''),
-      stateProvince: String(submission.state_province ?? ''),
-      postalCode: String(submission.postal_code ?? ''),
-      addressCountry: String(submission.address_country ?? ''),
-    })
-  }
-
-  if (submission.business_street_address) {
-    return formatKycAddress({
-      streetAddress: String(submission.business_street_address ?? ''),
-      addressLine2: String(submission.business_address_line_2 ?? ''),
-      city: String(submission.business_city ?? ''),
-      stateProvince: String(submission.business_state_province ?? ''),
-      postalCode: String(submission.business_postal_code ?? ''),
-      addressCountry: String(submission.business_address_country ?? ''),
-    })
-  }
-
-  return String(submission.business_address ?? '')
 }
 
 function formatSubmissionDateTime(iso: string) {
@@ -72,28 +33,6 @@ function FormField({ label, value }: { label: string; value: string }) {
   )
 }
 
-function PolicyAcceptanceRow({
-  label,
-  accepted,
-  acceptedAt,
-}: {
-  label: string
-  accepted: boolean
-  acceptedAt?: string | null
-}) {
-  return (
-    <div className={`kyc-form-policy${accepted ? ' kyc-form-policy--accepted' : ''}`}>
-      <span className="kyc-form-policy__box" aria-hidden="true">
-        {accepted ? '✓' : ''}
-      </span>
-      <span className="kyc-form-policy__text">{label}</span>
-      {acceptedAt ? (
-        <span className="kyc-form-policy__date">{formatSubmissionDateTime(acceptedAt)}</span>
-      ) : null}
-    </div>
-  )
-}
-
 export function AdminKycVerificationForm({
   item,
   detail,
@@ -104,14 +43,7 @@ export function AdminKycVerificationForm({
 }: AdminKycVerificationFormProps) {
   const submission = detail?.submission ?? {}
   const documents = detail?.documents ?? []
-  const photoDoc = documents.find((doc) => doc.documentType === 'photo')
-  const photoKey = photoDoc ? documentPreviewKey(photoDoc.documentType, photoDoc.documentSlot) : null
-  const photoUrl = photoKey ? documentUrls[photoKey] : null
-
-  const contactName = String(submission.contact_full_name ?? item.signupBusinessName ?? item.businessName)
-  const contactPhone = String(submission.contact_phone ?? item.phone)
-  const individualAddress = readSubmissionAddress(submission, 'individual') || 'Not provided'
-  const businessAddress = readSubmissionAddress(submission, 'business') || item.businessAddress || 'Not provided'
+  const businessAddress = String(submission.business_address ?? item.businessAddress) || 'Not provided'
   const submittedAt = item.submittedAt || String(submission.submitted_at ?? '')
   const statusLabel = item.status.replaceAll('_', ' ').toUpperCase()
   const canDecide = item.status === 'pending' && onApprove && onReject
@@ -151,50 +83,13 @@ export function AdminKycVerificationForm({
         <p className="kyc-verification-form__loading">Loading verification details...</p>
       ) : (
         <>
-          <section className="kyc-verification-form__identity">
-            <div className="kyc-verification-form__photo">
-              <span className="kyc-form-section__label">Personal photo</span>
-              {photoUrl ? (
-                <img src={photoUrl} alt={`${contactName} seller photo`} className="kyc-verification-form__photo-img" />
-              ) : (
-                <div className="kyc-verification-form__photo-placeholder">Photo not available</div>
-              )}
-            </div>
-
-            <div className="kyc-verification-form__personal">
-              <h3 className="kyc-form-section__title">Personal details</h3>
-              <FormField label="Full name" value={contactName} />
-              <FormField label="Personal address" value={individualAddress} />
-              <FormField label="Email" value={item.sellerEmail || detail?.sellerEmail || ''} />
-              <FormField label="Mobile no." value={contactPhone} />
-              <FormField label="Country" value={item.countryName || detail?.countryName || ''} />
-            </div>
-          </section>
-
           <section className="kyc-form-section">
             <h3 className="kyc-form-section__title">Business details</h3>
             <div className="kyc-form-section__grid">
               <FormField label="Business name" value={item.businessName} />
               <FormField label="Business type" value={item.businessType} />
-              <FormField
-                label="Business address"
-                value={
-                  submission.business_same_as_individual
-                    ? `${businessAddress} (same as individual address)`
-                    : businessAddress
-                }
-              />
-              <FormField label="Tax ID / GST" value={item.taxId ?? 'Not provided'} />
-            </div>
-          </section>
-
-          <section className="kyc-form-section">
-            <h3 className="kyc-form-section__title">Account details</h3>
-            <div className="kyc-form-section__grid">
-              <FormField label="Account holder name" value={item.accountHolderName} />
-              <FormField label="Bank name" value={item.bankName} />
-              <FormField label="Account number" value={item.accountNumber} />
-              <FormField label="IFSC / SWIFT" value={item.ifscSwift} />
+              <FormField label="Business address" value={businessAddress} />
+              <FormField label="Email" value={item.sellerEmail || detail?.sellerEmail || ''} />
             </div>
           </section>
 
@@ -203,13 +98,12 @@ export function AdminKycVerificationForm({
               <h3 className="kyc-form-section__title">Uploaded KYC documents</h3>
               <div className="kyc-form-documents">
                 {documents.map((doc) => {
-                  const key = documentPreviewKey(doc.documentType, doc.documentSlot)
-                  const url = documentUrls[key]
+                  const url = documentUrls[doc.storagePath]
                   const isImage = doc.mimeType?.startsWith('image/')
 
                   return (
-                    <figure key={key} className="kyc-form-documents__item">
-                      <figcaption>{formatKycDocumentLabel(doc.documentType, doc.documentSlot)}</figcaption>
+                    <figure key={doc.storagePath} className="kyc-form-documents__item">
+                      <figcaption>Business address proof</figcaption>
                       {url && isImage ? (
                         <a href={url} target="_blank" rel="noreferrer">
                           <img src={url} alt={doc.fileName} />
@@ -227,35 +121,6 @@ export function AdminKycVerificationForm({
               </div>
             </section>
           )}
-
-          <section className="kyc-form-section kyc-form-section--policies">
-            <h3 className="kyc-form-section__title">Seller policy acceptances</h3>
-            <div className="kyc-form-policies">
-              {KYC_POLICY_ACCEPTANCE_ITEMS.map((policy) => {
-                const acceptedAt = submission[policy.field] as string | null | undefined
-                return (
-                  <PolicyAcceptanceRow
-                    key={policy.field}
-                    label={policy.label}
-                    accepted={Boolean(acceptedAt)}
-                    acceptedAt={acceptedAt}
-                  />
-                )
-              })}
-            </div>
-            <p className="kyc-form-policies__note">
-              Policy links:{' '}
-              <Link to="/terms-of-service" target="_blank" rel="noreferrer">Terms</Link>
-              {' · '}
-              <Link to="/privacy-policy" target="_blank" rel="noreferrer">Privacy</Link>
-              {' · '}
-              <Link to="/seller-agreement" target="_blank" rel="noreferrer">Seller Agreement</Link>
-              {' · '}
-              <Link to="/shipping-policy" target="_blank" rel="noreferrer">Shipping</Link>
-              {' · '}
-              <Link to="/refund-policy" target="_blank" rel="noreferrer">Returns</Link>
-            </p>
-          </section>
 
           {item.status === 'rejected' && item.rejectionReason ? (
             <section className="kyc-form-section kyc-form-section--rejection">
