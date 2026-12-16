@@ -2337,8 +2337,8 @@
 }
 
 .kyc-address-form.checkout-form--grid {
-  gap: 10px;
-  align-items: end;
+  gap: 8px;
+  align-items: start;
 }
 
 .seller-kyc-main .seller-console-card__header {
@@ -2353,7 +2353,7 @@
 }
 
 .kyc-address-form.checkout-form label:not(.kyc-same-address-check):not(.seller-terms-check) {
-  gap: 5px;
+  gap: 3px;
 }
 
 .kyc-same-address-check,
@@ -2836,7 +2836,7 @@
 
 .kyc-address-card .checkout-form label {
   color: #0f172a;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -3240,13 +3240,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-top: 12px;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .kyc-wizard__content {
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 
 .seller-kyc-status {
@@ -3344,30 +3344,45 @@
 
 .kyc-wizard {
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 
 .seller-kyc-page {
   display: grid;
-  width: min(100%, 1080px);
-  gap: 14px;
-  margin-inline: auto;
+  width: 100%;
+  gap: 8px;
 }
 
 .seller-kyc-page .kyc-address-card {
-  padding: 22px;
+  padding: 16px;
+}
+
+.seller-kyc-page .kyc-address-card .seller-console-card__header {
+  margin-bottom: 8px;
+}
+
+.seller-kyc-page .kyc-address-card .seller-console-card__header h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.seller-kyc-page .kyc-address-card .seller-console-card__header p {
+  margin-top: 3px;
+  font-size: 11px;
 }
 
 .seller-kyc-page .kyc-address-form.checkout-form--grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: min(100%, 940px);
+  width: min(100%, 720px);
 }
 
 .seller-kyc-page .kyc-address-form input,
 .seller-kyc-page .kyc-address-form select {
   width: 100%;
   min-width: 0;
-  min-height: 42px;
+  min-height: 36px;
+  padding: 7px 10px;
+  font-size: 12px;
   border-color: #d3dae4;
   border-radius: 7px;
   background: #fff;
@@ -3375,18 +3390,18 @@
 
 .seller-profile-settings {
   display: grid;
-  grid-template-columns: 205px minmax(0, 1fr);
+  grid-template-columns: 184px minmax(0, 1fr);
   align-items: start;
-  gap: 16px;
-  width: min(100%, 1160px);
+  gap: 12px;
+  width: min(100%, 960px);
   margin-inline: auto;
 }
 
 .seller-profile-settings__nav {
   display: grid;
   align-content: start;
-  gap: 4px;
-  padding: 9px;
+  gap: 3px;
+  padding: 7px;
   border: 1px solid #e1e6ee;
   border-radius: 11px;
   background: #fff;
@@ -3396,8 +3411,8 @@
 .seller-profile-settings__link {
   display: flex;
   align-items: center;
-  min-height: 40px;
-  padding: 0 12px;
+  min-height: 34px;
+  padding: 0 10px;
   border-radius: 7px;
   color: #4b5565;
   font-size: 12px;
@@ -3530,7 +3545,7 @@
   }
 
   .seller-kyc-page .kyc-address-card {
-    padding: 16px;
+    padding: 14px;
   }
 
   .seller-kyc-page .kyc-address-form.checkout-form--grid {
