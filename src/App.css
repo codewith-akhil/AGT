@@ -3617,6 +3617,416 @@
   font-size: 15px;
 }
 
+.seller-warehouse-card {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px;
+  border: 1px solid #e7eaf0;
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgb(15 23 42 / 5%);
+}
+
+.seller-warehouse-form {
+  gap: 0;
+}
+
+.warehouse-step-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 28px;
+  border-bottom: 1px solid #e9edf3;
+}
+
+.warehouse-step-strip__step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 54px;
+  border-bottom: 2px solid transparent;
+  color: #8490a2;
+  font-size: 13px;
+}
+
+.warehouse-step-strip__step span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #d6dce7;
+  border-radius: 50%;
+  color: #7b8798;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.warehouse-step-strip__step strong {
+  font-weight: 600;
+}
+
+.warehouse-step-strip__step--active {
+  border-color: #6758d8;
+  color: #2b2a46;
+}
+
+.warehouse-step-strip__step--active span {
+  border-color: #6758d8;
+  background: #6758d8;
+  color: #fff;
+}
+
+.warehouse-address-section {
+  display: grid;
+  gap: 18px;
+  padding: 0 0 24px;
+}
+
+.warehouse-address-section h2 {
+  margin: 0;
+  color: #1b2230;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.warehouse-address-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.warehouse-address-tag {
+  min-width: 82px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid #dce1ea;
+  border-radius: 9px;
+  background: #fff;
+  color: #505b6b;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+}
+
+.warehouse-address-tag:hover,
+.warehouse-address-tag--selected {
+  border-color: #6758d8;
+  background: #f5f3ff;
+  color: #5142c5;
+}
+
+.warehouse-address-tag:disabled {
+  cursor: not-allowed;
+}
+
+.warehouse-location-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.warehouse-location-choice legend {
+  margin-bottom: 12px;
+  color: #354052;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.warehouse-location-choice label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #596475;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.warehouse-location-choice input,
+.warehouse-weekday input,
+.warehouse-supplier-check input {
+  accent-color: #6758d8;
+}
+
+.warehouse-location-search {
+  display: flex;
+  min-height: 48px;
+  overflow: hidden;
+  border: 1px solid #d8deea;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.warehouse-manual-location {
+  display: grid;
+  gap: 10px;
+}
+
+.warehouse-manual-location > label,
+.warehouse-whatsapp-panel > label,
+.warehouse-location-fallback,
+.warehouse-location-fallback-grid label,
+.warehouse-accordion label {
+  display: grid;
+  gap: 7px;
+  color: #475365;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.warehouse-location-search input,
+.warehouse-whatsapp-panel__phone input,
+.warehouse-location-fallback input,
+.warehouse-location-fallback-grid input,
+.warehouse-accordion input:not([type="checkbox"]):not([type="radio"]),
+.warehouse-accordion select {
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d8deea;
+  border-radius: 9px;
+  background: #fff;
+  color: #1d2736;
+  font: inherit;
+  font-size: 13px;
+}
+
+.warehouse-location-search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+}
+
+.warehouse-location-search:focus-within {
+  border-color: #786be0;
+  box-shadow: 0 0 0 3px rgb(103 88 216 / 12%);
+}
+
+.warehouse-location-search button {
+  width: 48px;
+  border: 0;
+  border-left: 1px solid #edf0f5;
+  background: #fafaff;
+  color: #6254d0;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.warehouse-current-location-button {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #5b4bce;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.warehouse-current-location-button span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.warehouse-whatsapp-panel {
+  display: grid;
+  gap: 11px;
+  padding: 18px;
+  border: 1px solid #e4e6f4;
+  border-radius: 12px;
+  background: #fafaff;
+}
+
+.warehouse-whatsapp-panel__phone {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  overflow: hidden;
+  border: 1px solid #d8deea;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.warehouse-whatsapp-panel__phone > span {
+  padding: 0 13px;
+  border-right: 1px solid #e7eaf0;
+  color: #4b5565;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.warehouse-whatsapp-panel__phone input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+}
+
+.warehouse-whatsapp-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.warehouse-whatsapp-button,
+.warehouse-retry-button {
+  min-height: 40px;
+  padding: 0 17px;
+  border: 1px solid #6859d6;
+  border-radius: 9px;
+  background: #6859d6;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.warehouse-retry-button {
+  border-color: #d7dce7;
+  background: #fff;
+  color: #465166;
+}
+
+.warehouse-location-confirmed {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #b8e3cc;
+  border-radius: 10px;
+  background: #f2fbf6;
+  color: #286344;
+  font-size: 13px;
+}
+
+.warehouse-location-confirmed__check {
+  display: grid;
+  flex: 0 0 22px;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #d9f3e4;
+  font-weight: 700;
+}
+
+.warehouse-location-confirmed button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: #5142c5;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.warehouse-location-fallback-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.warehouse-accordion {
+  border-top: 1px solid #e9edf3;
+}
+
+.warehouse-accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 58px;
+  color: #263144;
+  font-size: 14px;
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+
+.warehouse-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.warehouse-accordion summary::after {
+  content: '+';
+  color: #6b7280;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.warehouse-accordion[open] summary::after {
+  content: '−';
+}
+
+.warehouse-accordion__content,
+.warehouse-accordion > .warehouse-contact-grid {
+  display: grid;
+  gap: 14px;
+  padding: 0 0 20px;
+}
+
+.warehouse-accordion .warehouse-contact-grid,
+.warehouse-accordion .warehouse-time-grid,
+.warehouse-accordion .warehouse-supplier-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.warehouse-accordion .warehouse-weekdays {
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+}
+
+.warehouse-accordion .warehouse-supplier-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+}
+
+.warehouse-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #e9edf3;
+}
+
+.warehouse-cancel-button,
+.warehouse-save-button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid #d7dce7;
+  border-radius: 9px;
+  background: #fff;
+  color: #414c5e;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.warehouse-save-button {
+  border-color: #6758d8;
+  background: #6758d8;
+  color: #fff;
+}
+
+.warehouse-save-button:disabled,
+.warehouse-current-location-button:disabled,
+.warehouse-whatsapp-button:disabled,
+.warehouse-retry-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .warehouse-weekdays {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -3775,6 +4185,52 @@
   .warehouse-supplier-grid,
   .admin-warehouse-detail__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .seller-warehouse-card {
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  .warehouse-step-strip {
+    margin-bottom: 22px;
+  }
+
+  .warehouse-step-strip__step {
+    flex-direction: column;
+    gap: 5px;
+    min-height: 64px;
+    padding: 6px 2px;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .warehouse-address-section {
+    gap: 15px;
+  }
+
+  .warehouse-location-choice {
+    display: grid;
+    gap: 12px;
+  }
+
+  .warehouse-location-fallback-grid,
+  .warehouse-accordion .warehouse-contact-grid,
+  .warehouse-accordion .warehouse-time-grid,
+  .warehouse-accordion .warehouse-supplier-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .warehouse-form-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+  }
+
+  .warehouse-cancel-button,
+  .warehouse-save-button {
+    padding: 0 10px;
   }
 }
 

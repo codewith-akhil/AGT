@@ -6,6 +6,8 @@ export type ResolvedLocation = {
   latitude: number
   longitude: number
   locationLabel: string
+  addressLine1?: string
+  postalCode?: string
 }
 
 export type LocationFetchResult =
@@ -13,6 +15,10 @@ export type LocationFetchResult =
   | { ok: false; message: string }
 
 type OpenCageComponents = {
+  house_number?: string
+  road?: string
+  pedestrian?: string
+  postcode?: string
   city?: string
   town?: string
   village?: string
@@ -41,6 +47,11 @@ function pickCity(components: OpenCageComponents) {
 
 function pickState(components: OpenCageComponents) {
   return components.state || components.region || ''
+}
+
+function pickAddressLine1(components: OpenCageComponents) {
+  const street = components.road || components.pedestrian || ''
+  return [components.house_number, street].filter(Boolean).join(' ')
 }
 
 function buildLocationLabel(city: string, state: string, country: string) {
@@ -126,6 +137,8 @@ export async function reverseGeocodeWithOpenCage(
         latitude,
         longitude,
         locationLabel: coordinateLabel(latitude, longitude),
+        addressLine1: '',
+        postalCode: '',
       },
       notice: 'Map coordinates saved. Add VITE_OPENCAGE_API_KEY to resolve city and country names automatically.',
     }
@@ -149,6 +162,8 @@ export async function reverseGeocodeWithOpenCage(
         latitude,
         longitude,
         locationLabel: coordinateLabel(latitude, longitude),
+        addressLine1: '',
+        postalCode: '',
       },
       notice: data.error,
     }
@@ -167,6 +182,8 @@ export async function reverseGeocodeWithOpenCage(
         latitude,
         longitude,
         locationLabel: coordinateLabel(latitude, longitude),
+        addressLine1: '',
+        postalCode: '',
       },
       notice: 'Coordinates found but address name could not be resolved. You can still confirm this point.',
     }
@@ -187,6 +204,8 @@ export async function reverseGeocodeWithOpenCage(
       latitude,
       longitude,
       locationLabel: buildLocationLabel(city, state, country) || result?.formatted || coordinateLabel(latitude, longitude),
+      addressLine1: pickAddressLine1(components),
+      postalCode: components.postcode ?? '',
     },
   }
 }
@@ -239,6 +258,8 @@ export async function forwardGeocodeWithOpenCage(query: string): Promise<Locatio
       latitude: lat,
       longitude: lng,
       locationLabel: buildLocationLabel(city, state, country) || result?.formatted || trimmed,
+      addressLine1: pickAddressLine1(components),
+      postalCode: components.postcode ?? '',
     },
   }
 }
