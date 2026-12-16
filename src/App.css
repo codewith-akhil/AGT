@@ -5500,7 +5500,7 @@
   background: #fff;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .product-listing-wizard.admin-panel {
     padding: 12px;
     border-radius: 16px;
@@ -14215,6 +14215,9 @@
 
 .seller-console__content--bento {
   gap: 10px;
+  align-self: center;
+  box-sizing: border-box;
+  width: min(100%, 1200px);
 }
 
 .seller-console__content--bento .seller-console-card {
@@ -14224,6 +14227,16 @@
 .seller-console__content--bento .seller-console-card__header {
   gap: 10px;
   margin-bottom: 10px;
+}
+
+.seller-console__content--bento .seller-console__page-heading {
+  padding-bottom: 0;
+}
+
+.seller-console__content--bento textarea {
+  box-sizing: border-box;
+  min-height: 80px;
+  padding: 8px 10px;
 }
 
 .seller-console__content--bento :is(
@@ -14263,4 +14276,172 @@
 
 .seller-console__content--bento .listing-form-grid {
   gap: 8px;
+}
+
+.seller-console__content--bento .admin-bento__cell {
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.seller-console__content--bento .admin-bento__cell--stat {
+  min-height: 112px;
+}
+
+.seller-console__content--bento .admin-bento__cell--stat span {
+  margin-top: 12px;
+}
+
+.seller-console__content--bento .admin-bento__cell--tall {
+  grid-row: auto;
+  min-height: 0;
+}
+
+.seller-console__content--bento .seller-agreement-document,
+.seller-console__content--bento .seller-policy-document {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.seller-console__content--bento .seller-agreement-document:not(.seller-agreement-document--public) {
+  display: grid;
+  width: min(100%, 980px);
+  margin-inline: auto;
+}
+
+.seller-console__content--bento .seller-agreement-document__head {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+}
+
+.seller-console__content--bento .seller-agreement-document__intro,
+.seller-console__content--bento .seller-agreement-document__section,
+.seller-console__content--bento .seller-agreement-document__footer {
+  padding: 14px 0;
+}
+
+.seller-console__content--bento .seller-agreement-document__section-title {
+  margin-bottom: 10px;
+}
+
+.seller-console__content--bento .seller-agreement-document__subsection-title {
+  margin: 12px 0 8px;
+}
+
+.seller-console__content--bento .seller-profile-account-card .seller-status-list div {
+  min-height: 42px;
+  padding: 0 12px;
+}
+
+.seller-console__content--bento .seller-product-card__metrics {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.seller-console__content--bento .seller-notification-list .admin-table__row,
+.seller-console__content--bento .seller-console-card .admin-table__row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+}
+
+.seller-console__content--bento .seller-console-card .admin-table__row > span {
+  white-space: nowrap;
+}
+
+.seller-console__content--bento :is(.buyer-help-contact__card, .support-card) {
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.seller-console__content--bento .support-search-panel {
+  padding: 14px;
+  border-radius: 12px;
+}
+
+@media (max-width: 1100px) {
+  .seller-console__content--bento .support-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .seller-console__content--bento .seller-order-detail__item {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .seller-console__content--bento .seller-order-detail__item-thumb {
+    width: 48px;
+    height: 48px;
+  }
+
+  .seller-console__content--bento .seller-order-detail__item > strong {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 1200px) {
+  .listing-variant-table__row--head {
+    display: none;
+  }
+
+  .listing-variant-table__row:not(.listing-variant-table__row--head) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+  }
+
+  .listing-variant-meta {
+    grid-column: 1;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .listing-variant-field {
+    grid-column: 1 / -1;
+  }
+
+  .listing-variant-field__label {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .listing-variant-table__row:not(.listing-variant-table__row--head) .listing-upload-mini {
+    grid-column: 1 / -1;
+  }
+
+  .listing-variant-table__row:not(.listing-variant-table__row--head) .listing-icon-btn {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+  }
+}
+
+@media (max-width: 960px) {
+  .seller-console__content--bento .seller-wallet-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .seller-console__content--bento .seller-wallet-kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .seller-console__content--bento .seller-console-card .admin-table__row,
+  .seller-console__content--bento .support-grid,
+  .seller-console__content--bento .buyer-help-contact {
+    grid-template-columns: 1fr;
+  }
 }

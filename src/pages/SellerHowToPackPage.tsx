@@ -28,9 +28,6 @@ export function SellerHowToPackPage() {
         ) : (
           <div className="seller-how-to-pack-page__placeholder">
             <p>Video link will be added soon.</p>
-            <p className="seller-how-to-pack-page__hint">
-              Update `SELLER_HOW_TO_PACK_YOUTUBE_VIDEO_ID` in `src/lib/sellerPackingGuide.ts`.
-            </p>
           </div>
         )}
       </section>

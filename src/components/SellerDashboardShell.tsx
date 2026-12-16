@@ -24,6 +24,7 @@ function resolveSellerPageTitle(pathname: string) {
   if (pathname.startsWith('/seller/products/new/')) return 'Add product'
   if (/^\/seller\/products\/\d+\/edit/.test(pathname)) return 'Edit product'
   if (pathname === '/seller/agreement') return 'Seller Agreement'
+  if (pathname === '/seller/notifications') return 'Notifications'
 
   const item = sellerNavItems.find((nav) => pathname === nav.to || pathname.startsWith(`${nav.to}/`))
   return item?.label ?? 'Seller Central'
@@ -31,11 +32,20 @@ function resolveSellerPageTitle(pathname: string) {
 
 export function SellerDashboardLayout() {
   const { pathname } = useLocation()
+  const showPageHeading = [
+    '/seller/dashboard',
+    '/seller/products',
+    '/seller/orders',
+    '/seller/wallet',
+    '/seller/help',
+    '/seller/notifications',
+  ].includes(pathname)
 
   return (
     <SellerDashboardLayoutContext.Provider value>
       <SellerDashboardShell
         layout
+        hidePageHeading={!showPageHeading}
         contentClassName={pathname.startsWith('/seller/orders') ? 'seller-console__content--orders' : ''}
       >
         <Outlet />
