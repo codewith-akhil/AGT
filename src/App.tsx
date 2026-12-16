@@ -2,6 +2,7 @@ import { RequireAdminAuth, RequireBuyerAuth, RequireSellerAuth } from './compone
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { RouteAccessGuard } from './components/RouteAccessGuard'
+import { SellerDashboardLayout } from './components/SellerDashboardShell'
 import { AuthProvider } from './context/AuthContext'
 import { CheckoutProvider } from './context/CheckoutContext'
 import { CartFlyProvider } from './context/CartFlyContext'
@@ -104,6 +105,11 @@ function AppContent() {
   }, [])
 
   useEffect(() => {
+    if (!marketplaceChrome) {
+      setRouteLoading(false)
+      return
+    }
+
     scrollPageToTop()
     setRouteLoading(true)
     const timer = window.setTimeout(() => {
@@ -111,7 +117,7 @@ function AppContent() {
       scrollPageToTop()
     }, 180)
     return () => window.clearTimeout(timer)
-  }, [location.key])
+  }, [location.key, marketplaceChrome])
 
   return (
     <CurrencyProvider>
@@ -126,7 +132,7 @@ function AppContent() {
           </div>
         )}
         <main className="app-main">
-          {routeLoading && (
+          {routeLoading && marketplaceChrome && (
             <div className="page-loading page-loading--overlay" aria-hidden="true">
               <div className="page-loading__spinner" />
             </div>
@@ -185,24 +191,26 @@ function AppContent() {
               <Route path="/seller/forgot-password" element={<SellerForgotPasswordPage />} />
               <Route path="/seller/forgot-password/verify" element={<SellerForgotOtpVerificationPage />} />
               <Route path="/seller/reset-password" element={<SellerResetPasswordPage />} />
-              <Route path="/seller/dashboard" element={<RequireSellerAuth><SellerDashboardPage /></RequireSellerAuth>} />
-              <Route path="/seller/profile" element={<RequireSellerAuth><SellerProfilePage /></RequireSellerAuth>} />
-              <Route path="/seller/kyc" element={<RequireSellerAuth><SellerKycVerificationPage /></RequireSellerAuth>} />
-              <Route path="/seller/kyc/step/:step" element={<RequireSellerAuth><SellerKycVerificationPage /></RequireSellerAuth>} />
-              <Route path="/seller/warehouse" element={<RequireSellerAuth><SellerWarehousePage /></RequireSellerAuth>} />
-              <Route path="/seller/products/new" element={<RequireSellerAuth><ProductListingWizardRedirect /></RequireSellerAuth>} />
-              <Route path="/seller/products/new/step/:step" element={<RequireSellerAuth><ProductListingWizardPage /></RequireSellerAuth>} />
-              <Route path="/seller/products/:productId/edit" element={<RequireSellerAuth><ProductListingWizardRedirect /></RequireSellerAuth>} />
-              <Route path="/seller/products/:productId/edit/step/:step" element={<RequireSellerAuth><ProductListingWizardPage /></RequireSellerAuth>} />
-              <Route path="/seller/products" element={<RequireSellerAuth><SellerProductsPage /></RequireSellerAuth>} />
-              <Route path="/seller/orders" element={<RequireSellerAuth><SellerOrdersPage /></RequireSellerAuth>} />
-              <Route path="/seller/orders/:orderId" element={<RequireSellerAuth><SellerOrderDetailPage /></RequireSellerAuth>} />
-              <Route path="/seller/how-to-pack" element={<RequireSellerAuth><SellerHowToPackPage /></RequireSellerAuth>} />
-              <Route path="/seller/wallet" element={<RequireSellerAuth><SellerWalletPage /></RequireSellerAuth>} />
-              <Route path="/seller/help" element={<RequireSellerAuth><SellerHelpPage /></RequireSellerAuth>} />
-              <Route path="/seller/terms-policies" element={<RequireSellerAuth><SellerTermsPoliciesPage /></RequireSellerAuth>} />
-              <Route path="/seller/agreement" element={<RequireSellerAuth><SellerAgreementPage /></RequireSellerAuth>} />
-              <Route path="/seller/notifications" element={<RequireSellerAuth><SellerNotificationsPage /></RequireSellerAuth>} />
+              <Route element={<RequireSellerAuth><SellerDashboardLayout /></RequireSellerAuth>}>
+                <Route path="/seller/dashboard" element={<SellerDashboardPage />} />
+                <Route path="/seller/profile" element={<SellerProfilePage />} />
+                <Route path="/seller/kyc" element={<SellerKycVerificationPage />} />
+                <Route path="/seller/kyc/step/:step" element={<SellerKycVerificationPage />} />
+                <Route path="/seller/warehouse" element={<SellerWarehousePage />} />
+                <Route path="/seller/products/new" element={<ProductListingWizardRedirect />} />
+                <Route path="/seller/products/new/step/:step" element={<ProductListingWizardPage />} />
+                <Route path="/seller/products/:productId/edit" element={<ProductListingWizardRedirect />} />
+                <Route path="/seller/products/:productId/edit/step/:step" element={<ProductListingWizardPage />} />
+                <Route path="/seller/products" element={<SellerProductsPage />} />
+                <Route path="/seller/orders" element={<SellerOrdersPage />} />
+                <Route path="/seller/orders/:orderId" element={<SellerOrderDetailPage />} />
+                <Route path="/seller/how-to-pack" element={<SellerHowToPackPage />} />
+                <Route path="/seller/wallet" element={<SellerWalletPage />} />
+                <Route path="/seller/help" element={<SellerHelpPage />} />
+                <Route path="/seller/terms-policies" element={<SellerTermsPoliciesPage />} />
+                <Route path="/seller/agreement" element={<SellerAgreementPage />} />
+                <Route path="/seller/notifications" element={<SellerNotificationsPage />} />
+              </Route>
               <Route path="/admin/dashboard" element={<RequireAdminAuth><AdminDashboardPage /></RequireAdminAuth>} />
               <Route path="/admin/sellers" element={<RequireAdminAuth><AdminSellersPage /></RequireAdminAuth>} />
               <Route path="/admin/warehouses" element={<RequireAdminAuth><AdminWarehousesPage /></RequireAdminAuth>} />

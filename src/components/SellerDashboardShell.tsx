@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { BellIcon, MenuIcon, XIcon } from './Icons'
 import { useAuth } from '../context/AuthContext'
 
@@ -15,6 +15,8 @@ const sellerNavItems = [
   { label: 'Terms & Policies', to: '/seller/terms-policies' },
 ]
 
+const SellerDashboardLayoutContext = createContext(false)
+
 function resolveSellerPageTitle(pathname: string) {
   if (/^\/seller\/orders\/\d+$/.test(pathname)) return 'Order details'
   if (pathname.startsWith('/seller/products/new/')) return 'Add product'
@@ -25,7 +27,23 @@ function resolveSellerPageTitle(pathname: string) {
   return item?.label ?? 'Seller Central'
 }
 
+export function SellerDashboardLayout() {
+  const { pathname } = useLocation()
+
+  return (
+    <SellerDashboardLayoutContext.Provider value>
+      <SellerDashboardShell
+        layout
+        contentClassName={pathname.startsWith('/seller/orders') ? 'seller-console__content--orders' : ''}
+      >
+        <Outlet />
+      </SellerDashboardShell>
+    </SellerDashboardLayoutContext.Provider>
+  )
+}
+
 type SellerDashboardShellProps = {
+  layout?: boolean
   title?: string
   subtitle?: string
   hidePageHeading?: boolean
@@ -36,6 +54,7 @@ type SellerDashboardShellProps = {
 }
 
 export function SellerDashboardShell({
+  layout = false,
   title,
   subtitle,
   hidePageHeading = true,
@@ -44,11 +63,44 @@ export function SellerDashboardShell({
   contentClassName = '',
   children,
 }: SellerDashboardShellProps) {
+  const isInsideLayout = useContext(SellerDashboardLayoutContext)
+  if (isInsideLayout && !layout) return <>{children}</>
+
+  return (
+    <SellerDashboardShellFrame
+      title={title}
+      subtitle={subtitle}
+      hidePageHeading={hidePageHeading}
+      headerActionLeft={headerActionLeft}
+      headerAction={headerAction}
+      contentClassName={contentClassName}
+    >
+      {children}
+    </SellerDashboardShellFrame>
+  )
+}
+
+function SellerDashboardShellFrame({
+  title,
+  subtitle,
+  hidePageHeading = true,
+  headerActionLeft,
+  headerAction,
+  contentClassName = '',
+  children,
+}: Omit<SellerDashboardShellProps, 'layout'>) {
   const { signOutFromConsole } = useAuth()
   const { pathname } = useLocation()
   const [drawerOpen, setDrawerOpen] = useState(false)
 
   const pageTitle = title ?? resolveSellerPageTitle(pathname)
+  const resolvedHeaderAction = headerAction ?? (
+    pathname === '/seller/orders' ? (
+      <Link to="/seller/how-to-pack" className="seller-console__header-link">
+        How to pack
+      </Link>
+    ) : undefined
+  )
   const mainContentClass = [
     'seller-console__content',
     'seller-console__content--bento',
@@ -85,7 +137,7 @@ export function SellerDashboardShell({
       >
         <div className="seller-console__drawer-head">
           <Link to="/seller/dashboard" className="seller-console__brand" onClick={closeDrawer}>
-            <span>AG</span>TRENZ Seller
+            <span>AG</span>Sellers Portal
           </Link>
           <button type="button" className="seller-console__drawer-close" onClick={closeDrawer} aria-label="Close menu">
             <XIcon />
@@ -110,12 +162,8 @@ export function SellerDashboardShell({
       </aside>
 
       <aside className="seller-console__sidebar" aria-label="Seller desktop navigation">
-        <button type="button" className="console-back-btn" onClick={() => void signOutFromConsole()}>
-          ← Back
-        </button>
-
-        <Link to="/seller/dashboard" className="seller-console__brand" aria-label="AGTRENZ Seller Central">
-          <span>AG</span>TRENZ Seller
+        <Link to="/seller/dashboard" className="seller-console__brand" aria-label="Sellers Portal">
+          <span>AG</span>Sellers Portal
         </Link>
 
         <nav className="seller-console__nav" aria-label="Seller dashboard navigation">
@@ -157,7 +205,7 @@ export function SellerDashboardShell({
           <h1 className="seller-console__mobile-title">{pageTitle}</h1>
 
           <div className="seller-console__mobile-actions">
-            {headerAction}
+            {resolvedHeaderAction}
             <Link to="/seller/notifications" className="seller-console__mobile-bell" aria-label="Notifications">
               <BellIcon />
               <span>3</span>
@@ -166,10 +214,9 @@ export function SellerDashboardShell({
         </header>
 
         <header className="seller-console__bar seller-console__header seller-console__header--desktop">
-          <span className="seller-console__header-brand">AGTRENZ Seller Central</span>
           <div className="seller-console__header-actions">
             {headerActionLeft}
-            {headerAction}
+            {resolvedHeaderAction}
             <Link to="/seller/notifications" className="seller-console__notification" aria-label="Notifications">
               <BellIcon />
               <strong>3</strong>
@@ -189,10 +236,6 @@ export function SellerDashboardShell({
           </main>
         </div>
 
-        <footer className="seller-console__bar seller-console__footer">
-          <span>AGTRENZ Seller Central</span>
-          <span>Manage your store, orders, and payouts.</span>
-        </footer>
       </div>
     </section>
   )

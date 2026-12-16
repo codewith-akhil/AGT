@@ -9,23 +9,23 @@ type RouteAccessGuardProps = {
 
 export function RouteAccessGuard({ children }: RouteAccessGuardProps) {
   const location = useLocation()
-  const [status, setStatus] = useState<'loading' | 'allowed' | 'denied'>('loading')
-  const [redirectPath, setRedirectPath] = useState('/')
+  const [decision, setDecision] = useState<{
+    pathname: string
+    status: 'loading' | 'allowed' | 'denied'
+    redirectPath?: string
+  }>({ pathname: '', status: 'loading' })
 
   useEffect(() => {
     let active = true
-    setStatus('loading')
 
     void resolveRouteAccess(location.pathname).then((result) => {
       if (!active) return
 
-      if (result.allowed) {
-        setStatus('allowed')
-        return
-      }
-
-      setRedirectPath(result.redirectPath ?? '/')
-      setStatus('denied')
+      setDecision({
+        pathname: location.pathname,
+        status: result.allowed ? 'allowed' : 'denied',
+        redirectPath: result.redirectPath,
+      })
     })
 
     return () => {
@@ -33,12 +33,22 @@ export function RouteAccessGuard({ children }: RouteAccessGuardProps) {
     }
   }, [location.pathname])
 
-  if (status === 'loading') {
+  const isSameSellerSectionTransition =
+    location.pathname.startsWith('/seller/')
+    && decision.pathname.startsWith('/seller/')
+    && decision.status === 'allowed'
+  const decisionIsCurrent = decision.pathname === location.pathname
+
+  if (!decisionIsCurrent && !isSameSellerSectionTransition) {
     return <PageLoadingState label="Checking access…" />
   }
 
-  if (status === 'denied') {
-    return <Navigate to={redirectPath} replace state={{ accessDenied: true }} />
+  if (decisionIsCurrent && decision.status === 'loading') {
+    return <PageLoadingState label="Checking access…" />
+  }
+
+  if (decisionIsCurrent && decision.status === 'denied') {
+    return <Navigate to={decision.redirectPath ?? '/'} replace state={{ accessDenied: true }} />
   }
 
   return <>{children}</>

@@ -1,5 +1,6 @@
 const SCROLL_ROOT_SELECTORS = [
   '.admin-console__scroll',
+  '.seller-console__scroll',
   '.app-main',
 ] as const
 
