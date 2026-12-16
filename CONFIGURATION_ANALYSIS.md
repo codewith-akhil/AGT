@@ -9,7 +9,7 @@
 - **Build Configuration**: Cloudflare Pages Vite settings
   - Build command: `npm ci` → `npm run build`
   - Artifacts directory: `dist/` (Vite output)
-  - SPA routing: `public/_redirects`
+  - SPA routing: Worker Assets `not_found_handling: "single-page-application"`
 
 ### Build Process
 1. Pre-build: `npm ci` (clean install)

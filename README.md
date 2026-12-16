@@ -30,9 +30,9 @@ Cloudflare Pages project settings:
 | Build output directory | `dist` |
 | Root directory | `/` |
 
-The repository includes `wrangler.jsonc`, `public/_redirects`, and `public/_headers`.
-Pushing to `main` automatically starts a Cloudflare Pages deployment after the project is
-connected to this GitHub repository.
+The repository includes `wrangler.jsonc` and `public/_headers`. Pushing to `main`
+automatically starts the Cloudflare Workers/Pages build after the project is connected
+to this GitHub repository.
 
 Configure these variables in **Cloudflare Pages → Settings → Environment variables** for
 both Production and Preview:
@@ -44,11 +44,9 @@ VITE_SITE_URL=https://www.agtrenz.com
 VITE_OPENCAGE_API_KEY=your_opencage_api_key
 ```
 
-The `_redirects` file:
-
-- Redirects `/seller/verify-email/` and `/buyer/verify-email/` to their canonical routes
-- Rewrites every application route to `/index.html` for React Router
-- Preserves existing static assets and generated product share pages
+Worker Assets handles SPA navigation with `not_found_handling: "single-page-application"`.
+This serves `/index.html` for application routes without a Pages `_redirects` file, while
+static assets and generated product share pages remain directly accessible.
 
 For the custom domain, attach `agtrenz.com` and `www.agtrenz.com` in the Cloudflare Pages
 project, redirect the apex domain to `https://www.agtrenz.com`, and keep
