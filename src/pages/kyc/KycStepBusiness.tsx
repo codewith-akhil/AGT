@@ -1,10 +1,6 @@
 import type { SellerKycDraft } from '../../lib/sellerKycWizard'
 import type { SellerCountryOption } from '../../lib/sellerCountries'
 
-function RequiredMark() {
-  return <span className="kyc-form-required" aria-hidden="true"> *</span>
-}
-
 type KycStepBusinessProps = {
   draft: SellerKycDraft
   countries: SellerCountryOption[]
@@ -15,15 +11,9 @@ type KycStepBusinessProps = {
 export function KycStepBusiness({ draft, countries, disabled, onChange }: KycStepBusinessProps) {
   return (
     <section className="seller-console-card kyc-address-card">
-      <div className="seller-console-card__header">
-        <div>
-          <h2>Business details</h2>
-          <p>Provide your business information and registered address.</p>
-        </div>
-      </div>
       <form className="checkout-form checkout-form--grid kyc-address-form">
         <label>
-          Business name<RequiredMark />
+          Business name
           <input
             value={draft.businessName}
             disabled={disabled}
@@ -32,7 +22,7 @@ export function KycStepBusiness({ draft, countries, disabled, onChange }: KycSte
           />
         </label>
         <label>
-          Type of business<RequiredMark />
+          Type of business
           <select
             value={draft.businessType}
             disabled={disabled}
@@ -47,7 +37,7 @@ export function KycStepBusiness({ draft, countries, disabled, onChange }: KycSte
           </select>
         </label>
         <label className="checkout-form__full">
-          Address line 1<RequiredMark />
+          Address line 1
           <input
             value={draft.addressLine1}
             disabled={disabled}
@@ -58,7 +48,7 @@ export function KycStepBusiness({ draft, countries, disabled, onChange }: KycSte
           />
         </label>
         <label className="checkout-form__full">
-          Address line 2 <span className="kyc-form-optional">(optional)</span>
+          Address line 2
           <input
             value={draft.addressLine2}
             disabled={disabled}
@@ -68,7 +58,7 @@ export function KycStepBusiness({ draft, countries, disabled, onChange }: KycSte
           />
         </label>
         <label>
-          City<RequiredMark />
+          City
           <input
             value={draft.city}
             disabled={disabled}
@@ -78,7 +68,7 @@ export function KycStepBusiness({ draft, countries, disabled, onChange }: KycSte
           />
         </label>
         <label>
-          State / Province<RequiredMark />
+          State / Province
           <input
             value={draft.stateProvince}
             disabled={disabled}
@@ -88,7 +78,7 @@ export function KycStepBusiness({ draft, countries, disabled, onChange }: KycSte
           />
         </label>
         <label>
-          Postal code<RequiredMark />
+          Postal code
           <input
             value={draft.postalCode}
             disabled={disabled}
@@ -98,7 +88,7 @@ export function KycStepBusiness({ draft, countries, disabled, onChange }: KycSte
           />
         </label>
         <label>
-          Country<RequiredMark />
+          Country
           <select
             value={draft.country}
             disabled={disabled}
@@ -118,7 +108,7 @@ export function KycStepBusiness({ draft, countries, disabled, onChange }: KycSte
           </select>
         </label>
         <label className="checkout-form__full">
-          Email address<RequiredMark />
+          Email address
           <input type="email" value={draft.email} disabled readOnly required />
         </label>
       </form>

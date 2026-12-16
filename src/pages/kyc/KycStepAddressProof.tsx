@@ -27,7 +27,6 @@ export function KycStepAddressProof({
       <div className="kyc-upload-grid kyc-upload-grid--wizard">
         <KycUploadField
           label="Business address proof"
-          required
           fileName={document?.fileName}
           mimeType={document?.mimeType}
           storagePath={document?.storagePath}

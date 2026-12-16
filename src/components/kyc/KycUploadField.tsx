@@ -3,7 +3,6 @@ import { getSignedStorageUrl } from '../../lib/sellerStorage'
 
 type KycUploadFieldProps = {
   label: string
-  required?: boolean
   previewShape?: 'portrait' | 'document'
   fileName?: string
   mimeType?: string | null
@@ -18,7 +17,6 @@ const FILE_HINT = 'JPEG, PNG, WebP, or PDF · max 10MB'
 
 export function KycUploadField({
   label,
-  required = false,
   previewShape = 'document',
   fileName,
   mimeType,
@@ -84,10 +82,7 @@ export function KycUploadField({
         }}
         onDrop={handleDrop}
       >
-        <p className="kyc-upload-drop__label">
-          {label}
-          {required ? <span className="kyc-form-required" aria-hidden="true"> *</span> : null}
-        </p>
+        <p className="kyc-upload-drop__label">{label}</p>
 
         {hasFile ? (
           <div className="kyc-upload-drop__preview">
