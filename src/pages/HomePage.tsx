@@ -1,19 +1,29 @@
 import { CategoryNav } from '../components/CategoryNav'
 import { FeaturedProducts } from '../components/FeaturedProducts'
-import { Hero } from '../components/Hero'
-import { PromoBanner } from '../components/PromoBanner'
 import { TrendingNow } from '../components/TrendingNow'
-import { TrustBadges } from '../components/TrustBadges'
+import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 export function HomePage() {
+  const { isSignedIn, accountType } = useAuth()
+  const showSellerCta = !isSignedIn || accountType === 'buyer'
+
   return (
     <>
-      <Hero />
       <CategoryNav />
       <FeaturedProducts />
-      <PromoBanner />
       <TrendingNow />
-      <TrustBadges />
+      {showSellerCta && (
+        <section className="home-seller-cta">
+          <div className="container">
+            <div className="home-seller-cta__inner">
+              <h2>Start Selling on AGTRENZ</h2>
+              <p>Join successful sellers and grow your business globally.</p>
+              <Link to="/sellerslandingpage">Get Started Now</Link>
+            </div>
+          </div>
+        </section>
+      )}
     </>
   )
 }

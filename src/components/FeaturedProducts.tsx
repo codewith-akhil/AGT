@@ -28,7 +28,7 @@ export function FeaturedProducts() {
   return (
     <section className="products-section">
       <div className="container">
-        <SectionHeader title="Featured Products" badge="SPONSORED" />
+        <SectionHeader title="Shades of Luxury" badge="SPONSORED" />
         {loading ? (
           <p>Loading featured products...</p>
         ) : products.length > 0 ? (

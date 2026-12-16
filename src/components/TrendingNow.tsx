@@ -28,7 +28,7 @@ export function TrendingNow() {
   return (
     <section className="products-section">
       <div className="container">
-        <SectionHeader title="Trending Now" linkText="See More" />
+        <SectionHeader title="Daily Wear Dresses" linkText="See More" />
         {loading ? (
           <p>Loading trending products...</p>
         ) : products.length > 0 ? (
