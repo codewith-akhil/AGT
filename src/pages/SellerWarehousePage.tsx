@@ -422,21 +422,6 @@ export function SellerWarehousePage() {
       <SellerProfileSettingsLayout activeSection="warehouse">
         <section className="seller-console-grid seller-warehouse-page">
           <article className="seller-console-card seller-warehouse-card">
-          <div className="warehouse-step-strip" aria-label="Warehouse setup sections">
-            <div className="warehouse-step-strip__step warehouse-step-strip__step--active">
-              <span>1</span>
-              <strong>Address Details</strong>
-            </div>
-            <div className="warehouse-step-strip__step">
-              <span>2</span>
-              <strong>Contact Details</strong>
-            </div>
-            <div className="warehouse-step-strip__step">
-              <span>3</span>
-              <strong>Operational timings</strong>
-            </div>
-          </div>
-
           {isWarehouseLocked ? (
             <p className="warehouse-locked-notice">
               Warehouse saved and verified. Details can no longer be edited.

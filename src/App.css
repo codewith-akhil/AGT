@@ -3718,8 +3718,9 @@
 }
 
 .seller-warehouse-card {
-  max-width: 860px;
-  margin: 0 auto;
+  width: min(100%, 720px);
+  max-width: 720px;
+  margin: 0;
   padding: 28px;
   border: 1px solid #e7eaf0;
   border-radius: 18px;
@@ -3728,51 +3729,6 @@
 
 .seller-warehouse-form {
   gap: 0;
-}
-
-.warehouse-step-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-bottom: 28px;
-  border-bottom: 1px solid #e9edf3;
-}
-
-.warehouse-step-strip__step {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-height: 54px;
-  border-bottom: 2px solid transparent;
-  color: #8490a2;
-  font-size: 13px;
-}
-
-.warehouse-step-strip__step span {
-  display: grid;
-  place-items: center;
-  width: 25px;
-  height: 25px;
-  border: 1px solid #d6dce7;
-  border-radius: 50%;
-  color: #7b8798;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.warehouse-step-strip__step strong {
-  font-weight: 600;
-}
-
-.warehouse-step-strip__step--active {
-  border-color: #6758d8;
-  color: #2b2a46;
-}
-
-.warehouse-step-strip__step--active span {
-  border-color: #6758d8;
-  background: #6758d8;
-  color: #fff;
 }
 
 .warehouse-address-section {
@@ -4292,19 +4248,6 @@
   .seller-warehouse-card {
     padding: 18px;
     border-radius: 14px;
-  }
-
-  .warehouse-step-strip {
-    margin-bottom: 22px;
-  }
-
-  .warehouse-step-strip__step {
-    flex-direction: column;
-    gap: 5px;
-    min-height: 64px;
-    padding: 6px 2px;
-    font-size: 10px;
-    text-align: center;
   }
 
   .warehouse-address-section {
@@ -14227,6 +14170,50 @@
 .seller-console__content--bento .seller-console-card__header {
   gap: 10px;
   margin-bottom: 10px;
+}
+
+.seller-console__content--bento .seller-warehouse-page {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.seller-console__content--bento .seller-warehouse-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  margin: 0;
+}
+
+.seller-console__content--bento .warehouse-address-section {
+  gap: 12px;
+  padding-bottom: 14px;
+}
+
+.seller-console__content--bento .warehouse-address-section h2 {
+  font-size: 17px;
+}
+
+.seller-console__content--bento .warehouse-location-choice legend {
+  margin-bottom: 6px;
+}
+
+.seller-console__content--bento .warehouse-location-search {
+  min-height: 40px;
+  border-radius: 8px;
+}
+
+.seller-console__content--bento .warehouse-manual-location {
+  gap: 8px;
+}
+
+.seller-console__content--bento .warehouse-accordion summary {
+  min-height: 44px;
+}
+
+.seller-console__content--bento .warehouse-accordion__content,
+.seller-console__content--bento .warehouse-accordion > .warehouse-contact-grid {
+  gap: 10px;
+  padding-bottom: 14px;
 }
 
 .seller-console__content--bento .seller-console__page-heading {
