@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { KycSuccessDialog } from '../components/kyc/KycSuccessDialog'
 import { KycWizardNav, KycWizardShell } from '../components/kyc/KycWizardShell'
 import { SellerDashboardShell } from '../components/SellerDashboardShell'
+import { fetchSellerCountryOptions, type SellerCountryOption } from '../lib/sellerCountries'
 import {
   fetchSellerAccountProfile,
   fetchSellerKycEmail,
@@ -22,7 +23,7 @@ import {
   type SellerKycDraft,
 } from '../lib/sellerKycWizard'
 import { uploadKycDocument, validateKycDocumentFile } from '../lib/sellerStorage'
-import { fetchSellerWorkflow, type SellerWorkflowState } from '../lib/sellerWorkflow'
+import { defaultWorkflowState, fetchSellerWorkflow, type SellerWorkflowState } from '../lib/sellerWorkflow'
 import { KycStepAddressProof } from './kyc/KycStepAddressProof'
 import { KycStepBusiness } from './kyc/KycStepBusiness'
 
@@ -39,6 +40,7 @@ export function SellerKycVerificationPage() {
 
   const [workflow, setWorkflow] = useState<SellerWorkflowState | null>(null)
   const [draft, setDraft] = useState<SellerKycDraft>(createEmptyKycDraft())
+  const [countries, setCountries] = useState<SellerCountryOption[]>([])
   const [document, setDocument] = useState<SellerKycDocument | null>(null)
   const [uploadProgress, setUploadProgress] = useState(0)
   const [kycId, setKycId] = useState('')
@@ -70,30 +72,43 @@ export function SellerKycVerificationPage() {
       fetchSellerKycEmail(),
       fetchSellerKycSubmission(),
       fetchSellerKycDocuments(),
+      fetchSellerCountryOptions(),
     ])
-    .then(([workflowState, accountProfile, emailResult, submissionResult, documentsResult]) => {
+      .then(([workflowState, accountProfile, emailResult, submissionResult, documentsResult, countryOptions]) => {
         if (!active) return
 
-        setWorkflow(workflowState)
-      const loadErrors = [
-        emailResult.error,
-        submissionResult.error,
-        documentsResult.error,
-      ].filter((message): message is string => Boolean(message))
-      if (loadErrors.length > 0) {
-        setLoadError(true)
-        setError(loadErrors.join(' '))
-      }
+        setCountries(countryOptions)
+        const loadErrors = [
+          emailResult.error,
+          submissionResult.error,
+          documentsResult.error,
+        ].filter((message): message is string => Boolean(message))
+        if (loadErrors.length > 0) {
+          setLoadError(true)
+          setError(loadErrors.join(' '))
+        }
 
-        const nextDraft = createEmptyKycDraft()
+        const nextDraft = createEmptyKycDraft(accountProfile?.countryName ?? '')
         nextDraft.email = emailResult.email
         if (accountProfile) nextDraft.businessName = accountProfile.businessName
 
-      const submission = submissionResult.submission
+        const submission = submissionResult.submission
+        setWorkflow({
+          ...workflowState,
+          kycId: submission?.kycId ?? workflowState.kycId,
+          kycStatus: submission?.status ?? workflowState.kycStatus,
+          rejectionReason: submission?.rejectionReason ?? workflowState.rejectionReason,
+        })
+
         if (submission) {
           nextDraft.businessName = submission.businessName
           nextDraft.businessType = submission.businessType
-          nextDraft.businessAddress = submission.businessAddress
+          nextDraft.addressLine1 = submission.addressLine1
+          nextDraft.addressLine2 = submission.addressLine2
+          nextDraft.city = submission.city
+          nextDraft.stateProvince = submission.stateProvince
+          nextDraft.postalCode = submission.postalCode
+          nextDraft.country = submission.country || accountProfile?.countryName || ''
           nextDraft.kycStep = submission.kycStep
           setKycId(submission.kycId)
           setRejectionReason(submission.rejectionReason)
@@ -106,6 +121,7 @@ export function SellerKycVerificationPage() {
       })
       .catch((loadFailure: unknown) => {
         if (!active) return
+        setWorkflow(defaultWorkflowState)
         setLoadError(true)
         setError(
           loadFailure instanceof Error
@@ -223,15 +239,7 @@ export function SellerKycVerificationPage() {
     setSuccessOpen(true)
   }
 
-  if (loading || !workflow) {
-    return (
-      <SellerDashboardShell>
-        <p>Loading KYC verification...</p>
-      </SellerDashboardShell>
-    )
-  }
-
-  if (!stepParam) {
+  if (!loading && !stepParam) {
     const resumeStep = readOnly
       ? TOTAL_KYC_STEPS
       : Math.min(Math.max(draft.kycStep, 1), TOTAL_KYC_STEPS)
@@ -240,48 +248,68 @@ export function SellerKycVerificationPage() {
 
   return (
     <SellerDashboardShell>
-      {error ? <div className="auth-message auth-message--error">{error}</div> : null}
-      {rejectionReason ? (
-        <div className="auth-message auth-message--error">
-          KYC rejected: {rejectionReason}. Update your details and resubmit.
-        </div>
-      ) : null}
+      {loading ? (
+        <section className="seller-console-card kyc-loading-card" aria-busy="true" aria-live="polite">
+          <div className="kyc-loading-card__line kyc-loading-card__line--title" />
+          <div className="kyc-loading-card__line kyc-loading-card__line--copy" />
+          <div className="kyc-loading-card__fields">
+            <div className="kyc-loading-card__line" />
+            <div className="kyc-loading-card__line" />
+            <div className="kyc-loading-card__line kyc-loading-card__line--full" />
+          </div>
+          <span className="sr-only">Loading verification form</span>
+        </section>
+      ) : (
+        <>
+          {error ? <div className="auth-message auth-message--error">{error}</div> : null}
+          {rejectionReason ? (
+            <div className="auth-message auth-message--error">
+              KYC rejected: {rejectionReason}. Update your details and resubmit.
+            </div>
+          ) : null}
 
-      <KycWizardShell currentStep={currentStep}>
-        {currentStep === 1 ? (
-          <KycStepBusiness draft={draft} disabled={readOnly || loadError} onChange={patchDraft} />
-        ) : (
-          <KycStepAddressProof
-            document={document}
-            uploadProgress={uploadProgress}
-            disabled={readOnly || loadError}
-            onUpload={handleUpload}
-            onDelete={handleDelete}
+          <KycWizardShell currentStep={currentStep}>
+            {currentStep === 1 ? (
+              <KycStepBusiness
+                draft={draft}
+                countries={countries}
+                disabled={readOnly || loadError}
+                onChange={patchDraft}
+              />
+            ) : (
+              <KycStepAddressProof
+                document={document}
+                uploadProgress={uploadProgress}
+                disabled={readOnly || loadError}
+                onUpload={handleUpload}
+                onDelete={handleDelete}
+              />
+            )}
+
+            {currentStep === 1 ? (
+              <KycWizardNav onNext={handleNext} nextDisabled={loadError} saving={saving} />
+            ) : (
+              <KycWizardNav
+                onBack={() => goToStep(1)}
+                onNext={readOnly ? undefined : handleSubmit}
+                nextLabel="Submit for approval"
+                nextDisabled={loadError}
+                saving={saving}
+              />
+            )}
+          </KycWizardShell>
+
+          <KycSuccessDialog
+            open={successOpen}
+            kycId={kycId}
+            submittedAt={submittedAt}
+            onClose={() => {
+              setSuccessOpen(false)
+              goToStep(2)
+            }}
           />
-        )}
-
-        {currentStep === 1 ? (
-          <KycWizardNav onNext={handleNext} nextDisabled={loadError} saving={saving} />
-        ) : (
-          <KycWizardNav
-            onBack={() => goToStep(1)}
-            onNext={readOnly ? undefined : handleSubmit}
-            nextLabel="Submit for approval"
-            nextDisabled={loadError}
-            saving={saving}
-          />
-        )}
-      </KycWizardShell>
-
-      <KycSuccessDialog
-        open={successOpen}
-        kycId={kycId}
-        submittedAt={submittedAt}
-        onClose={() => {
-          setSuccessOpen(false)
-          goToStep(2)
-        }}
-      />
+        </>
+      )}
     </SellerDashboardShell>
   )
 }

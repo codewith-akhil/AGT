@@ -15,6 +15,12 @@ export type SellerKycSubmission = {
   businessType: string
   businessName: string
   businessAddress: string
+  addressLine1: string
+  addressLine2: string
+  city: string
+  stateProvince: string
+  postalCode: string
+  country: string
   submittedAt: string
   rejectionReason: string | null
   kycStep: number
@@ -87,6 +93,12 @@ export async function fetchSellerKycSubmission(): Promise<{
       businessType: data.business_type,
       businessName: data.business_name,
       businessAddress: data.business_address ?? '',
+      addressLine1: data.business_address_line_1 ?? data.business_address ?? '',
+      addressLine2: data.business_address_line_2 ?? '',
+      city: data.business_city ?? '',
+      stateProvince: data.business_state_province ?? '',
+      postalCode: data.business_postal_code ?? '',
+      country: data.business_address_country ?? '',
       submittedAt: data.submitted_at ?? '',
       rejectionReason: data.rejection_reason,
       kycStep: Number(data.kyc_step ?? 1),

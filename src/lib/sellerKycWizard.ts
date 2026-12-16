@@ -8,16 +8,26 @@ export const TOTAL_KYC_STEPS = KYC_WIZARD_STEP_LABELS.length
 export type SellerKycDraft = {
   businessName: string
   businessType: string
-  businessAddress: string
+  addressLine1: string
+  addressLine2: string
+  city: string
+  stateProvince: string
+  postalCode: string
+  country: string
   email: string
   kycStep: number
 }
 
-export function createEmptyKycDraft(): SellerKycDraft {
+export function createEmptyKycDraft(country = ''): SellerKycDraft {
   return {
     businessName: '',
     businessType: 'Individual',
-    businessAddress: '',
+    addressLine1: '',
+    addressLine2: '',
+    city: '',
+    stateProvince: '',
+    postalCode: '',
+    country,
     email: '',
     kycStep: 1,
   }
@@ -29,7 +39,12 @@ function draftToPayload(draft: SellerKycDraft) {
   return {
     businessName: draft.businessName,
     businessType: draft.businessType,
-    businessAddress: draft.businessAddress,
+    addressLine1: draft.addressLine1,
+    addressLine2: draft.addressLine2,
+    city: draft.city,
+    stateProvince: draft.stateProvince,
+    postalCode: draft.postalCode,
+    country: draft.country,
   }
 }
 
@@ -37,7 +52,11 @@ export function validateKycStep1(draft: SellerKycDraft): string | null {
   if (!draft.email.trim()) return 'Email address is required.'
   if (!draft.businessName.trim()) return 'Business name is required.'
   if (!draft.businessType.trim()) return 'Type of business is required.'
-  if (!draft.businessAddress.trim()) return 'Business address is required.'
+  if (!draft.addressLine1.trim()) return 'Address line 1 is required.'
+  if (!draft.city.trim()) return 'City is required.'
+  if (!draft.stateProvince.trim()) return 'State or province is required.'
+  if (!draft.postalCode.trim()) return 'Postal code is required.'
+  if (!draft.country.trim()) return 'Country is required.'
   return null
 }
 
