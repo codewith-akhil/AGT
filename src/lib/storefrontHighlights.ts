@@ -1,7 +1,11 @@
 import { supabase } from './supabase'
 import { fetchProductCardsByIds } from './storefrontCatalog'
 
-export type HighlightSection = 'featured' | 'trending'
+export type HighlightSection =
+  | 'featured'
+  | 'hot-deals'
+  | 'trending'
+  | 'genz-zone'
 
 export const HIGHLIGHT_SECTION_LIMIT = 100
 

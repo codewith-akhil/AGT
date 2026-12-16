@@ -18,13 +18,23 @@ import {
 const sectionOptions: Array<{ id: HighlightSection; label: string; description: string }> = [
   {
     id: 'featured',
-    label: 'Featured Products',
-    description: 'Homepage sponsored featured carousel section.',
+    label: 'Shades of Luxury',
+    description: 'Homepage curated product section.',
+  },
+  {
+    id: 'hot-deals',
+    label: 'Hot Deals in Lingerie',
+    description: 'Homepage hot-deal lingerie product section.',
   },
   {
     id: 'trending',
-    label: 'Trending Now',
-    description: 'Homepage trending products section.',
+    label: 'Daily Wear Dresses',
+    description: 'Homepage daily-wear dress product section.',
+  },
+  {
+    id: 'genz-zone',
+    label: 'Gen Z Zone',
+    description: 'Homepage Gen Z product section.',
   },
 ]
 
@@ -139,7 +149,7 @@ export function AdminStorefrontSectionsPage() {
   return (
     <AdminDashboardShell
       title="Homepage sections"
-      subtitle="Curate Featured Products and Trending Now from approved seller listings."
+      subtitle="Curate the four homepage product sections from approved seller listings."
     >
       <section className="admin-panel">
         <div className="admin-panel__header admin-panel__header--toolbar">
