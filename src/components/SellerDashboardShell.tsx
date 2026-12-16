@@ -6,8 +6,6 @@ import { useAuth } from '../context/AuthContext'
 const sellerNavItems = [
   { label: 'Dashboard', to: '/seller/dashboard' },
   { label: 'Profile', to: '/seller/profile' },
-  { label: 'KYC Verification', to: '/seller/kyc' },
-  { label: 'Warehouse', to: '/seller/warehouse' },
   { label: 'Products', to: '/seller/products' },
   { label: 'Orders', to: '/seller/orders' },
   { label: 'Wallet', to: '/seller/wallet' },
@@ -18,6 +16,8 @@ const sellerNavItems = [
 const SellerDashboardLayoutContext = createContext(false)
 
 function resolveSellerPageTitle(pathname: string) {
+  if (pathname.startsWith('/seller/kyc')) return 'KYC Verification'
+  if (pathname === '/seller/warehouse') return 'Warehouse'
   if (/^\/seller\/orders\/\d+$/.test(pathname)) return 'Order details'
   if (pathname.startsWith('/seller/products/new/')) return 'Add product'
   if (/^\/seller\/products\/\d+\/edit/.test(pathname)) return 'Edit product'
