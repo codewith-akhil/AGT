@@ -194,6 +194,7 @@ function AppContent() {
               <Route element={<RequireSellerAuth><SellerDashboardLayout /></RequireSellerAuth>}>
                 <Route path="/seller/dashboard" element={<SellerDashboardPage />} />
                 <Route path="/seller/profile" element={<SellerProfilePage />} />
+                <Route path="/seller/profile/bank-details" element={<SellerProfilePage />} />
                 <Route path="/seller/kyc" element={<SellerKycVerificationPage />} />
                 <Route path="/seller/kyc/step/:step" element={<SellerKycVerificationPage />} />
                 <Route path="/seller/warehouse" element={<SellerWarehousePage />} />

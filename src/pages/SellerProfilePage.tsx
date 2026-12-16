@@ -1,22 +1,22 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { SellerDashboardShell } from '../components/SellerDashboardShell'
+import { SellerProfileSettingsLayout } from '../components/SellerProfileSettingsLayout'
 import { fetchSellerAccountProfile } from '../lib/sellerKyc'
-import { fetchSellerWorkflow, type SellerWorkflowState } from '../lib/sellerWorkflow'
 
 export function SellerProfilePage() {
+  const { pathname } = useLocation()
   const [profile, setProfile] = useState({ businessName: '', email: '', countryName: '', phone: '' })
-  const [workflow, setWorkflow] = useState<SellerWorkflowState | null>(null)
   const [loading, setLoading] = useState(true)
+  const isBankDetails = pathname === '/seller/profile/bank-details'
 
   useEffect(() => {
     let active = true
 
-    Promise.all([fetchSellerAccountProfile(), fetchSellerWorkflow()])
-      .then(([accountProfile, workflowState]) => {
+    fetchSellerAccountProfile()
+      .then((accountProfile) => {
         if (!active) return
         if (accountProfile) setProfile(accountProfile)
-        setWorkflow(workflowState)
       })
       .finally(() => {
         if (active) setLoading(false)
@@ -30,58 +30,66 @@ export function SellerProfilePage() {
   if (loading) {
     return (
       <SellerDashboardShell>
-        <p>Loading seller profile...</p>
+        <SellerProfileSettingsLayout activeSection={isBankDetails ? 'bank' : 'profile'}>
+          <p>Loading seller profile...</p>
+        </SellerProfileSettingsLayout>
       </SellerDashboardShell>
     )
   }
 
   return (
     <SellerDashboardShell>
-      <section className="seller-profile-page">
-        <section className="seller-console-card seller-profile-account-card">
-          <div className="seller-console-card__header">
-            <div>
-              <h2>Account details</h2>
-              <p>Signup information linked to your seller account.</p>
+      <SellerProfileSettingsLayout activeSection={isBankDetails ? 'bank' : 'profile'}>
+        {isBankDetails ? (
+          <section className="seller-console-card seller-profile-bank-card">
+            <div className="seller-console-card__header">
+              <div>
+                <h2>Bank Details</h2>
+                <p>Enter the bank account information for your seller payouts.</p>
+              </div>
             </div>
-          </div>
-          <div className="seller-status-list">
-            <div><strong>Business name</strong><span>{profile.businessName || '—'}</span></div>
-            <div><strong>Email</strong><span>{profile.email || '—'}</span></div>
-            <div><strong>Phone</strong><span>{profile.phone || '—'}</span></div>
-            <div><strong>Country</strong><span>{profile.countryName || '—'}</span></div>
-          </div>
-        </section>
-
-        <nav className="seller-profile-links" aria-label="Profile setup">
-          <Link to="/seller/kyc" className="seller-profile-link">
-            <span className="seller-profile-link__content">
-              <strong>KYC Verification</strong>
-              <span>Manage your business details and verification documents.</span>
-            </span>
-            <span className={`seller-profile-link__status${workflow?.kycStatus === 'approved' ? ' seller-profile-link__status--complete' : ''}`}>
-              {workflow?.kycStatus === 'approved'
-                ? 'Approved'
-                : workflow?.kycStatus === 'pending'
-                  ? 'In review'
-                  : workflow?.kycStatus === 'rejected'
-                    ? 'Action needed'
-                    : 'Continue'}
-            </span>
-            <span className="seller-profile-link__arrow" aria-hidden="true">→</span>
-          </Link>
-          <Link to="/seller/warehouse" className="seller-profile-link">
-            <span className="seller-profile-link__content">
-              <strong>Warehouse</strong>
-              <span>Manage your pickup address and operating hours.</span>
-            </span>
-            <span className={`seller-profile-link__status${workflow?.warehouseCompleted ? ' seller-profile-link__status--complete' : ''}`}>
-              {workflow?.warehouseCompleted ? 'Complete' : 'Set up'}
-            </span>
-            <span className="seller-profile-link__arrow" aria-hidden="true">→</span>
-          </Link>
-        </nav>
-      </section>
+            <form className="seller-profile-bank-form" onSubmit={(event) => event.preventDefault()}>
+              <label>
+                Account holder name
+                <input autoComplete="name" placeholder="Enter account holder name" />
+              </label>
+              <label>
+                Bank name
+                <input autoComplete="organization" placeholder="Enter bank name" />
+              </label>
+              <label>
+                Account number
+                <input inputMode="numeric" autoComplete="off" placeholder="Enter account number" />
+              </label>
+              <label>
+                IFSC / SWIFT code
+                <input autoCapitalize="characters" autoComplete="off" placeholder="Enter IFSC / SWIFT code" />
+              </label>
+              <p className="seller-profile-bank-note" role="note">
+                UI preview only. Bank details are not saved yet.
+              </p>
+              <button type="button" className="seller-primary-action" disabled>
+                Save bank details
+              </button>
+            </form>
+          </section>
+        ) : (
+          <section className="seller-console-card seller-profile-account-card">
+            <div className="seller-console-card__header">
+              <div>
+                <h2>Account details</h2>
+                <p>Signup information linked to your seller account.</p>
+              </div>
+            </div>
+            <div className="seller-status-list">
+              <div><strong>Business name</strong><span>{profile.businessName || '—'}</span></div>
+              <div><strong>Email</strong><span>{profile.email || '—'}</span></div>
+              <div><strong>Phone</strong><span>{profile.phone || '—'}</span></div>
+              <div><strong>Country</strong><span>{profile.countryName || '—'}</span></div>
+            </div>
+          </section>
+        )}
+      </SellerProfileSettingsLayout>
     </SellerDashboardShell>
   )
 }

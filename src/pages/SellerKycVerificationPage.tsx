@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { KycSuccessDialog } from '../components/kyc/KycSuccessDialog'
 import { KycWizardNav, KycWizardShell } from '../components/kyc/KycWizardShell'
 import { SellerDashboardShell } from '../components/SellerDashboardShell'
+import { SellerProfileSettingsLayout } from '../components/SellerProfileSettingsLayout'
 import { fetchSellerCountryOptions, type SellerCountryOption } from '../lib/sellerCountries'
 import {
   fetchSellerAccountProfile,
@@ -248,60 +249,62 @@ export function SellerKycVerificationPage() {
 
   return (
     <SellerDashboardShell>
-      <div className="seller-kyc-page">
-        {loading ? (
-          <section className="seller-console-card kyc-loading-card" aria-busy="true" aria-live="polite">
-            <div className="kyc-loading-card__line kyc-loading-card__line--title" />
-            <div className="kyc-loading-card__line kyc-loading-card__line--copy" />
-            <div className="kyc-loading-card__fields">
-              <div className="kyc-loading-card__line" />
-              <div className="kyc-loading-card__line" />
-              <div className="kyc-loading-card__line kyc-loading-card__line--full" />
-            </div>
-            <span className="sr-only">Loading verification form</span>
-          </section>
-        ) : (
-          <>
-            {error ? <div className="auth-message auth-message--error">{error}</div> : null}
-            {rejectionReason ? (
-              <div className="auth-message auth-message--error">
-                KYC rejected: {rejectionReason}. Update your details and resubmit.
+      <SellerProfileSettingsLayout activeSection="kyc">
+        <div className="seller-kyc-page">
+          {loading ? (
+            <section className="seller-console-card kyc-loading-card" aria-busy="true" aria-live="polite">
+              <div className="kyc-loading-card__line kyc-loading-card__line--title" />
+              <div className="kyc-loading-card__line kyc-loading-card__line--copy" />
+              <div className="kyc-loading-card__fields">
+                <div className="kyc-loading-card__line" />
+                <div className="kyc-loading-card__line" />
+                <div className="kyc-loading-card__line kyc-loading-card__line--full" />
               </div>
-            ) : null}
+              <span className="sr-only">Loading verification form</span>
+            </section>
+          ) : (
+            <>
+              {error ? <div className="auth-message auth-message--error">{error}</div> : null}
+              {rejectionReason ? (
+                <div className="auth-message auth-message--error">
+                  KYC rejected: {rejectionReason}. Update your details and resubmit.
+                </div>
+              ) : null}
 
-            <KycWizardShell currentStep={currentStep}>
-              {currentStep === 1 ? (
-                <KycStepBusiness
-                  draft={draft}
-                  countries={countries}
-                  disabled={readOnly || loadError}
-                  onChange={patchDraft}
-                />
-              ) : (
-                <KycStepAddressProof
-                  document={document}
-                  uploadProgress={uploadProgress}
-                  disabled={readOnly || loadError}
-                  onUpload={handleUpload}
-                  onDelete={handleDelete}
-                />
-              )}
+              <KycWizardShell currentStep={currentStep}>
+                {currentStep === 1 ? (
+                  <KycStepBusiness
+                    draft={draft}
+                    countries={countries}
+                    disabled={readOnly || loadError}
+                    onChange={patchDraft}
+                  />
+                ) : (
+                  <KycStepAddressProof
+                    document={document}
+                    uploadProgress={uploadProgress}
+                    disabled={readOnly || loadError}
+                    onUpload={handleUpload}
+                    onDelete={handleDelete}
+                  />
+                )}
 
-              {currentStep === 1 ? (
-                <KycWizardNav onNext={handleNext} nextDisabled={loadError} saving={saving} />
-              ) : (
-                <KycWizardNav
-                  onBack={() => goToStep(1)}
-                  onNext={readOnly ? undefined : handleSubmit}
-                  nextLabel="Submit for approval"
-                  nextDisabled={loadError}
-                  saving={saving}
-                />
-              )}
-            </KycWizardShell>
-          </>
-        )}
-      </div>
+                {currentStep === 1 ? (
+                  <KycWizardNav onNext={handleNext} nextDisabled={loadError} saving={saving} />
+                ) : (
+                  <KycWizardNav
+                    onBack={() => goToStep(1)}
+                    onNext={readOnly ? undefined : handleSubmit}
+                    nextLabel="Submit for approval"
+                    nextDisabled={loadError}
+                    saving={saving}
+                  />
+                )}
+              </KycWizardShell>
+            </>
+          )}
+        </div>
+      </SellerProfileSettingsLayout>
 
       <KycSuccessDialog
         open={successOpen}

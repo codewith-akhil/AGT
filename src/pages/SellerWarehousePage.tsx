@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { SellerDashboardShell } from '../components/SellerDashboardShell'
+import { SellerProfileSettingsLayout } from '../components/SellerProfileSettingsLayout'
 import { StatusMessageDialog } from '../components/StatusMessageDialog'
 import { WarehouseConfirmLocationDialog } from '../components/WarehouseConfirmLocationDialog'
 import { detectLocationWithOpenCage, forwardGeocodeWithOpenCage } from '../lib/opencage'
@@ -389,7 +390,9 @@ export function SellerWarehousePage() {
   if (loading || !workflow || !options) {
     return (
       <SellerDashboardShell>
-        <p>Loading warehouse...</p>
+        <SellerProfileSettingsLayout activeSection="warehouse">
+          <p>Loading warehouse...</p>
+        </SellerProfileSettingsLayout>
       </SellerDashboardShell>
     )
   }
@@ -397,25 +400,28 @@ export function SellerWarehousePage() {
   if (workflow.kycStatus !== 'approved') {
     return (
       <SellerDashboardShell>
-        <section className="seller-console-card seller-gate-card">
-          <h2>Warehouse setup locked</h2>
-          <p>Your KYC must be approved by admin before you can add warehouse address and fulfillment settings.</p>
-          <div className="seller-status-list">
-            <div><strong>KYC ID</strong><span>{workflow.kycId || 'Not submitted'}</span></div>
-            <div><strong>KYC status</strong><span>{workflow.kycStatus.replace('_', ' ')}</span></div>
-          </div>
-          <Link to="/seller/kyc" className="seller-primary-action seller-profile-kyc-link">
-            Open KYC verification
-          </Link>
-        </section>
+        <SellerProfileSettingsLayout activeSection="warehouse">
+          <section className="seller-console-card seller-gate-card">
+            <h2>Warehouse setup locked</h2>
+            <p>Your KYC must be approved by admin before you can add warehouse address and fulfillment settings.</p>
+            <div className="seller-status-list">
+              <div><strong>KYC ID</strong><span>{workflow.kycId || 'Not submitted'}</span></div>
+              <div><strong>KYC status</strong><span>{workflow.kycStatus.replace('_', ' ')}</span></div>
+            </div>
+            <Link to="/seller/kyc" className="seller-primary-action seller-profile-kyc-link">
+              Open KYC verification
+            </Link>
+          </section>
+        </SellerProfileSettingsLayout>
       </SellerDashboardShell>
     )
   }
 
   return (
     <SellerDashboardShell>
-      <section className="seller-console-grid seller-warehouse-page">
-        <article className="seller-console-card seller-warehouse-card">
+      <SellerProfileSettingsLayout activeSection="warehouse">
+        <section className="seller-console-grid seller-warehouse-page">
+          <article className="seller-console-card seller-warehouse-card">
           <div className="warehouse-step-strip" aria-label="Warehouse setup sections">
             <div className="warehouse-step-strip__step warehouse-step-strip__step--active">
               <span>1</span>
@@ -755,8 +761,9 @@ export function SellerWarehousePage() {
               </div>
             ) : null}
           </form>
-        </article>
-      </section>
+          </article>
+        </section>
+      </SellerProfileSettingsLayout>
 
       <StatusMessageDialog
         open={statusDialog !== null}
