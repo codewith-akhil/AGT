@@ -156,11 +156,10 @@ max_indexes = 5
 enabled = true
 # The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
 # in emails.
-site_url = "http://127.0.0.1:3000"
-# Production (Supabase dashboard → Authentication → URL configuration):
-# site_url = "https://www.agtrenz.com"
+site_url = "https://www.agtrenz.com"
 additional_redirect_urls = [
-  "https://127.0.0.1:3000",
+  "http://127.0.0.1:5173/**",
+  "http://localhost:5173/**",
   "https://www.agtrenz.com",
   "https://www.agtrenz.com/seller/verify-email",
   "https://www.agtrenz.com/buyer/verify-email",
