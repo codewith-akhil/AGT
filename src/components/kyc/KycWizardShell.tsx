@@ -1,30 +1,12 @@
 import type { ReactNode } from 'react'
-import { KYC_WIZARD_STEP_LABELS } from '../../lib/sellerKycWizard'
 
 type KycWizardShellProps = {
-  currentStep: number
   children: ReactNode
 }
 
-export function KycWizardShell({ currentStep, children }: KycWizardShellProps) {
+export function KycWizardShell({ children }: KycWizardShellProps) {
   return (
     <section className="kyc-wizard">
-      <ol className="kyc-wizard__steps" aria-label="KYC verification steps">
-        {KYC_WIZARD_STEP_LABELS.map((label, index) => {
-          const stepNumber = index + 1
-          const isActive = stepNumber === currentStep
-          const isComplete = stepNumber < currentStep
-          return (
-            <li
-              key={label}
-              className={`kyc-wizard__step${isActive ? ' kyc-wizard__step--active' : ''}${isComplete ? ' kyc-wizard__step--complete' : ''}`}
-            >
-              <span>{stepNumber}</span>
-              <strong>{label}</strong>
-            </li>
-          )
-        })}
-      </ol>
       <div className="kyc-wizard__content">{children}</div>
     </section>
   )

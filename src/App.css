@@ -1075,6 +1075,15 @@
   background: #fff;
 }
 
+.seller-kyc-page .kyc-upload-grid--wizard .kyc-upload-drop--document {
+  width: min(100%, 380px);
+}
+
+.seller-kyc-page .kyc-upload-grid--wizard .kyc-upload-drop--document .kyc-upload-drop__frame,
+.seller-kyc-page .kyc-upload-grid--wizard .kyc-upload-drop--document .kyc-upload-drop__empty {
+  aspect-ratio: 16 / 10;
+}
+
 .trust-badges__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -3227,62 +3236,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.kyc-wizard__steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  width: min(100%, 620px);
-  gap: 8px;
-  margin: 0 0 12px;
-  padding: 0;
-  list-style: none;
-}
-
-.kyc-wizard__step {
-  display: grid;
-  gap: 4px;
-  padding: 10px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background: #fff;
-  color: #64748b;
-  font-size: 11px;
-}
-
-.kyc-wizard__step span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: #e2e8f0;
-  color: #334155;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.kyc-wizard__step strong {
-  color: #0f172a;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.kyc-wizard__step--active {
-  border-color: #93c5fd;
-  background: #eff6ff;
-}
-
-.kyc-wizard__step--active span {
-  background: #2563eb;
-  color: #fff;
-}
-
-.kyc-wizard__step--complete {
-  border-color: #bbf7d0;
-  background: #f0fdf4;
-}
-
 .kyc-wizard__nav {
   display: flex;
   align-items: center;
@@ -3454,13 +3407,13 @@
 }
 
 .seller-profile-settings__link:hover {
-  background: #f5f6fb;
-  color: #4d42b8;
+  background: #f8fafc;
+  color: #1d4ed8;
 }
 
 .seller-profile-settings__link--active {
-  background: #f0edff;
-  color: #5b4bce;
+  background: #eff6ff;
+  color: #1d4ed8;
 }
 
 .seller-profile-settings__content {
@@ -8956,10 +8909,6 @@
 
   .kyc-upload-card__drops {
     grid-template-columns: 1fr;
-  }
-
-  .kyc-wizard__steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .seller-console-grid--profile {

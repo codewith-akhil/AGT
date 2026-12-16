@@ -9,6 +9,8 @@ export function SellerProfilePage() {
   const [profile, setProfile] = useState({ businessName: '', email: '', countryName: '', phone: '' })
   const [loading, setLoading] = useState(true)
   const isBankDetails = pathname === '/seller/profile/bank-details'
+  const isTaxDetails = pathname === '/seller/profile/tax-details'
+  const activeSection = isBankDetails ? 'bank' : isTaxDetails ? 'tax' : 'profile'
 
   useEffect(() => {
     let active = true
@@ -30,7 +32,7 @@ export function SellerProfilePage() {
   if (loading) {
     return (
       <SellerDashboardShell>
-        <SellerProfileSettingsLayout activeSection={isBankDetails ? 'bank' : 'profile'}>
+        <SellerProfileSettingsLayout activeSection={activeSection}>
           <p>Loading seller profile...</p>
         </SellerProfileSettingsLayout>
       </SellerDashboardShell>
@@ -39,7 +41,7 @@ export function SellerProfilePage() {
 
   return (
     <SellerDashboardShell>
-      <SellerProfileSettingsLayout activeSection={isBankDetails ? 'bank' : 'profile'}>
+      <SellerProfileSettingsLayout activeSection={activeSection}>
         {isBankDetails ? (
           <section className="seller-console-card seller-profile-bank-card">
             <div className="seller-console-card__header">
@@ -50,26 +52,65 @@ export function SellerProfilePage() {
             </div>
             <form className="seller-profile-bank-form" onSubmit={(event) => event.preventDefault()}>
               <label>
-                Account holder name
-                <input autoComplete="name" placeholder="Enter account holder name" />
+                Name / Business Name
+                <input autoComplete="name" placeholder="Enter account or business name" />
               </label>
               <label>
-                Bank name
+                Account No.
+                <input autoComplete="off" placeholder="Enter account number" />
+              </label>
+              <label>
+                IFSC / IBAN / SWIFT Code
+                <input autoCapitalize="characters" autoComplete="off" placeholder="Enter IFSC, IBAN, or SWIFT code" />
+              </label>
+              <label>
+                Bank Name
                 <input autoComplete="organization" placeholder="Enter bank name" />
-              </label>
-              <label>
-                Account number
-                <input inputMode="numeric" autoComplete="off" placeholder="Enter account number" />
-              </label>
-              <label>
-                IFSC / SWIFT code
-                <input autoCapitalize="characters" autoComplete="off" placeholder="Enter IFSC / SWIFT code" />
               </label>
               <p className="seller-profile-bank-note" role="note">
                 UI preview only. Bank details are not saved yet.
               </p>
               <button type="button" className="seller-primary-action" disabled>
                 Save bank details
+              </button>
+            </form>
+          </section>
+        ) : isTaxDetails ? (
+          <section className="seller-console-card seller-profile-bank-card">
+            <div className="seller-console-card__header">
+              <div>
+                <h2>Tax Details</h2>
+                <p>Add the tax information associated with your seller business.</p>
+              </div>
+            </div>
+            <form className="seller-profile-bank-form" onSubmit={(event) => event.preventDefault()}>
+              <label>
+                Business name
+                <input autoComplete="organization" placeholder="Enter registered business name" />
+              </label>
+              <label>
+                Tax identification type
+                <select defaultValue="">
+                  <option value="" disabled>Select tax type</option>
+                  <option value="gstin">GSTIN</option>
+                  <option value="vat">VAT</option>
+                  <option value="tin">TIN</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+              <label>
+                Tax identification number
+                <input autoComplete="off" placeholder="Enter tax identification number" />
+              </label>
+              <label>
+                Country
+                <input autoComplete="country-name" placeholder="Enter country" />
+              </label>
+              <p className="seller-profile-bank-note" role="note">
+                UI preview only. Tax details are not saved yet.
+              </p>
+              <button type="button" className="seller-primary-action" disabled>
+                Save tax details
               </button>
             </form>
           </section>

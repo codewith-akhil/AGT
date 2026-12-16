@@ -19,6 +19,7 @@ function resolveSellerPageTitle(pathname: string) {
   if (pathname.startsWith('/seller/kyc')) return 'KYC Verification'
   if (pathname === '/seller/warehouse') return 'Warehouse'
   if (pathname === '/seller/profile/bank-details') return 'Bank Details'
+  if (pathname === '/seller/profile/tax-details') return 'Tax Details'
   if (/^\/seller\/orders\/\d+$/.test(pathname)) return 'Order details'
   if (pathname.startsWith('/seller/products/new/')) return 'Add product'
   if (/^\/seller\/products\/\d+\/edit/.test(pathname)) return 'Edit product'

@@ -271,7 +271,7 @@ export function SellerKycVerificationPage() {
                 </div>
               ) : null}
 
-              <KycWizardShell currentStep={currentStep}>
+              <KycWizardShell>
                 {currentStep === 1 ? (
                   <KycStepBusiness
                     draft={draft}
