@@ -3,10 +3,6 @@ import { Link } from 'react-router-dom'
 import { SellerDashboardShell } from '../components/SellerDashboardShell'
 import { useCurrency } from '../context/CurrencyContext'
 import { fetchSellerAccountProfile } from '../lib/sellerKyc'
-import {
-  computeSellerProductCatalogueStats,
-  fetchSellerProductCatalogue,
-} from '../lib/sellerProducts'
 import { fetchSellerWorkflow, type SellerWorkflowState } from '../lib/sellerWorkflow'
 
 type StatusTone = 'success' | 'pending' | 'muted' | 'danger'
@@ -52,7 +48,6 @@ export function SellerDashboardPage() {
   const { formatListingPrice } = useCurrency()
   const [workflow, setWorkflow] = useState<SellerWorkflowState | null>(null)
   const [profile, setProfile] = useState({ businessName: '', email: '' })
-  const [productStats, setProductStats] = useState({ liveProducts: 0, lowStock: 0, outOfStock: 0 })
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -61,16 +56,14 @@ export function SellerDashboardPage() {
     Promise.all([
       fetchSellerWorkflow(),
       fetchSellerAccountProfile(),
-      fetchSellerProductCatalogue(),
     ])
-      .then(([workflowState, accountProfile, catalogue]) => {
+      .then(([workflowState, accountProfile]) => {
         if (!active) return
 
         setWorkflow(workflowState)
         if (accountProfile) {
           setProfile({ businessName: accountProfile.businessName, email: accountProfile.email })
         }
-        setProductStats(computeSellerProductCatalogueStats(catalogue))
       })
       .finally(() => {
         if (active) setLoading(false)
@@ -140,12 +133,6 @@ export function SellerDashboardPage() {
           <p>No orders awaiting action</p>
         </article>
 
-        <article className="admin-bento__cell admin-bento__cell--stat admin-bento__cell--stat-note admin-bento__cell--accent-violet">
-          <span>Active products</span>
-          <strong>{productStats.liveProducts}</strong>
-          <p>{productStats.liveProducts ? 'Approved listings live' : 'No published listings'}</p>
-        </article>
-
         <article className="admin-bento__cell admin-bento__cell--stat admin-bento__cell--stat-note admin-bento__cell--accent-slate">
           <span>Seller health</span>
           <strong>{sellerHealthLabel}</strong>
@@ -193,7 +180,6 @@ export function SellerDashboardPage() {
         <article className="admin-bento__cell">
           <h2 className="admin-bento__title">Quick links</h2>
           <div className="admin-action-list">
-            <Link to="/seller/products">Products ({productStats.liveProducts})</Link>
             <Link to="/seller/orders">Orders</Link>
             <Link to="/seller/kyc">KYC verification</Link>
             <Link to="/seller/wallet">Wallet</Link>

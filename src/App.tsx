@@ -68,8 +68,6 @@ import { SellerOtpVerificationPage } from './pages/SellerOtpVerificationPage'
 import { SellerOrderDetailPage } from './pages/SellerOrderDetailPage'
 import { SellerHowToPackPage } from './pages/SellerHowToPackPage'
 import { SellerOrdersPage } from './pages/SellerOrdersPage'
-import { SellerProductsPage } from './pages/SellerProductsPage'
-import { ProductListingWizardPage, ProductListingWizardRedirect } from './pages/ProductListingWizardPage'
 import { SellerKycVerificationPage } from './pages/SellerKycVerificationPage'
 import { SellerProfilePage } from './pages/SellerProfilePage'
 import { SellerResetPasswordPage } from './pages/SellerResetPasswordPage'
@@ -199,11 +197,6 @@ function AppContent() {
                 <Route path="/seller/kyc" element={<SellerKycVerificationPage />} />
                 <Route path="/seller/kyc/step/:step" element={<SellerKycVerificationPage />} />
                 <Route path="/seller/warehouse" element={<SellerWarehousePage />} />
-                <Route path="/seller/products/new" element={<ProductListingWizardRedirect />} />
-                <Route path="/seller/products/new/step/:step" element={<ProductListingWizardPage />} />
-                <Route path="/seller/products/:productId/edit" element={<ProductListingWizardRedirect />} />
-                <Route path="/seller/products/:productId/edit/step/:step" element={<ProductListingWizardPage />} />
-                <Route path="/seller/products" element={<SellerProductsPage />} />
                 <Route path="/seller/orders" element={<SellerOrdersPage />} />
                 <Route path="/seller/orders/:orderId" element={<SellerOrderDetailPage />} />
                 <Route path="/seller/how-to-pack" element={<SellerHowToPackPage />} />

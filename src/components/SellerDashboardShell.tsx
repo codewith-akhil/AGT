@@ -6,7 +6,6 @@ import { useAuth } from '../context/AuthContext'
 const sellerNavItems = [
   { label: 'Dashboard', to: '/seller/dashboard' },
   { label: 'Profile', to: '/seller/profile' },
-  { label: 'Products', to: '/seller/products' },
   { label: 'Orders', to: '/seller/orders' },
   { label: 'Wallet', to: '/seller/wallet' },
   { label: 'Help', to: '/seller/help' },
@@ -21,8 +20,6 @@ function resolveSellerPageTitle(pathname: string) {
   if (pathname === '/seller/profile/bank-details') return 'Bank Details'
   if (pathname === '/seller/profile/tax-details') return 'Tax Details'
   if (/^\/seller\/orders\/\d+$/.test(pathname)) return 'Order details'
-  if (pathname.startsWith('/seller/products/new/')) return 'Add product'
-  if (/^\/seller\/products\/\d+\/edit/.test(pathname)) return 'Edit product'
   if (pathname === '/seller/agreement') return 'Seller Agreement'
   if (pathname === '/seller/notifications') return 'Notifications'
 
@@ -34,7 +31,6 @@ export function SellerDashboardLayout() {
   const { pathname } = useLocation()
   const showPageHeading = [
     '/seller/dashboard',
-    '/seller/products',
     '/seller/orders',
     '/seller/wallet',
     '/seller/help',
