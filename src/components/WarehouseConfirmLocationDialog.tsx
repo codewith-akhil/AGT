@@ -5,6 +5,10 @@ type WarehouseConfirmLocationDialogProps = {
   locationLabel: string
   latitude: number
   longitude: number
+  searchQuery: string
+  searching: boolean
+  onSearchQueryChange: (value: string) => void
+  onSearch: () => void
   onCancel: () => void
   onConfirm: () => void
 }
@@ -14,6 +18,10 @@ export function WarehouseConfirmLocationDialog({
   locationLabel,
   latitude,
   longitude,
+  searchQuery,
+  searching,
+  onSearchQueryChange,
+  onSearch,
   onCancel,
   onConfirm,
 }: WarehouseConfirmLocationDialogProps) {
@@ -36,6 +44,23 @@ export function WarehouseConfirmLocationDialog({
           <button type="button" className="warehouse-confirm-location__close" onClick={onCancel} aria-label="Close">
             ×
           </button>
+        </div>
+
+        <div className="warehouse-confirm-location__search">
+          <span aria-hidden="true">⌕</span>
+          <input
+            value={searchQuery}
+            placeholder="Search Location"
+            aria-label="Search Location"
+            onChange={(event) => onSearchQueryChange(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') {
+                event.preventDefault()
+                onSearch()
+              }
+            }}
+          />
+          {searching ? <small>Searching...</small> : null}
         </div>
 
         <WarehouseLocationMap latitude={latitude} longitude={longitude} locationLabel={locationLabel} />

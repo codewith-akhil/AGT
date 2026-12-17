@@ -4,6 +4,7 @@ import { SellerDashboardShell } from '../components/SellerDashboardShell'
 import { SellerProfileSettingsLayout } from '../components/SellerProfileSettingsLayout'
 import { StatusMessageDialog } from '../components/StatusMessageDialog'
 import { WarehouseConfirmLocationDialog } from '../components/WarehouseConfirmLocationDialog'
+import { WarehouseLocationMap } from '../components/WarehouseLocationMap'
 import { detectLocationWithOpenCage, forwardGeocodeWithOpenCage } from '../lib/opencage'
 import { lookupPincode } from '../lib/pincodeLookup'
 import { fetchSellerAccountProfile } from '../lib/sellerKyc'
@@ -286,6 +287,10 @@ export function SellerWarehousePage() {
     setLatitude(pendingLocation.latitude)
     setLongitude(pendingLocation.longitude)
     setLocationLabel(pendingLocation.locationLabel)
+    if (pendingLocation.addressLine1) {
+      setAddressLine1(pendingLocation.addressLine1)
+      setLocationSearchQuery(pendingLocation.addressLine1)
+    }
     if (locationMethod === 'present') {
       const currentAddress = pendingLocation.addressLine1 || pendingLocation.locationLabel
       setAddressLine1(currentAddress)
@@ -523,105 +528,126 @@ export function SellerWarehousePage() {
                 </div>
               ) : (
                 <div className="warehouse-manual-location">
-                  <label htmlFor="warehouse-location-search">Search your pickup address</label>
-                  <div className="warehouse-location-search">
-                    <input
-                      id="warehouse-location-search"
-                      value={locationSearchQuery}
-                      disabled={isWarehouseLocked}
-                      onChange={(event) => handleAddressLine1Change(event.target.value)}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter') {
-                          event.preventDefault()
-                          void handleLocateFromAddress()
-                        }
-                      }}
-                      placeholder="Search building name, street, area or landmark"
-                      autoComplete="street-address"
-                    />
-                    <button
-                      type="button"
-                      aria-label="Search address location"
-                      disabled={isWarehouseLocked || addressLocateLoading}
-                      onClick={() => void handleLocateFromAddress()}
-                    >
-                      {addressLocateLoading ? '…' : '⌕'}
-                    </button>
-                  </div>
-                  {addressLineError ? <span className="warehouse-field-error">{addressLineError}</span> : null}
-                  <button
-                    type="button"
-                    className="warehouse-current-location-button"
-                    disabled={isWarehouseLocked || locationLoading || addressLocateLoading}
-                    onClick={() => void handleFetchCurrentLocation()}
-                  >
-                    <span aria-hidden="true">⌖</span>
-                    {locationLoading ? 'Getting your location...' : 'Use my current location'}
-                  </button>
-
-                  {postalCode || (locationSearchQuery.length < 3 && !locationLabel) ? null : (
-                    <label className="warehouse-location-fallback" htmlFor="warehouse-postal-code">
-                      {isIndiaWarehouse ? 'Pincode' : 'Postal code'}
-                      <input
-                        id="warehouse-postal-code"
-                        value={postalCode}
-                        disabled={isWarehouseLocked}
-                        onChange={(event) => {
-                          const value = event.target.value
-                          setPostalCode(isIndiaWarehouse ? value.replace(/\D/g, '').slice(0, 6) : value.slice(0, 20))
-                        }}
-                        inputMode={isIndiaWarehouse ? 'numeric' : 'text'}
-                        placeholder={isIndiaWarehouse ? 'Enter pincode' : 'Enter postal code'}
-                      />
-                    </label>
+                  {locationLabel ? (
+                    <div className="warehouse-confirmed-layout">
+                      <div className="warehouse-confirmed-fields">
+                        <h3><span aria-hidden="true">‹</span> Please Type Your Address</h3>
+                        <label htmlFor="warehouse-address-line">
+                          Complete address
+                          <input
+                            id="warehouse-address-line"
+                            value={addressLine1}
+                            disabled={isWarehouseLocked}
+                            onChange={(event) => handleAddressLine1Change(event.target.value)}
+                            placeholder="House/Floor No., Building Name or Street"
+                          />
+                        </label>
+                        {addressLineError ? <span className="warehouse-field-error">{addressLineError}</span> : null}
+                        <label htmlFor="warehouse-landmark">
+                          Landmark
+                          <input
+                            id="warehouse-landmark"
+                            value={landmark}
+                            disabled={isWarehouseLocked}
+                            onChange={(event) => setLandmark(event.target.value)}
+                          />
+                        </label>
+                        <div className="warehouse-confirmed-fields__row">
+                          <label htmlFor="warehouse-postal-code">
+                            {isIndiaWarehouse ? 'Pincode' : 'Postal code'}
+                            <input
+                              id="warehouse-postal-code"
+                              value={postalCode}
+                              disabled={isWarehouseLocked}
+                              onChange={(event) => {
+                                const value = event.target.value
+                                setPostalCode(isIndiaWarehouse ? value.replace(/\D/g, '').slice(0, 6) : value.slice(0, 20))
+                              }}
+                              inputMode={isIndiaWarehouse ? 'numeric' : 'text'}
+                            />
+                          </label>
+                          <label>
+                            City
+                            <input value={city} disabled={isWarehouseLocked} onChange={(event) => setCity(event.target.value)} />
+                          </label>
+                          <label>
+                            State
+                            <input value={stateName} disabled={isWarehouseLocked} onChange={(event) => setStateName(event.target.value)} />
+                          </label>
+                        </div>
+                        <label>
+                          Country
+                          <input value={countryName} disabled={isWarehouseLocked} onChange={(event) => setCountryName(event.target.value)} />
+                        </label>
+                        {pincodeLoading ? <span className="warehouse-field-hint">Looking up city and state...</span> : null}
+                        {pincodeHint ? <span className="warehouse-field-error">{pincodeHint}</span> : null}
+                      </div>
+                      <div className="warehouse-confirmed-map">
+                        <WarehouseLocationMap
+                          latitude={latitude}
+                          longitude={longitude}
+                          locationLabel={locationLabel}
+                          showMapControls
+                        />
+                        {!isWarehouseLocked ? (
+                          <button
+                            type="button"
+                            className="warehouse-edit-location"
+                            onClick={() => {
+                              setLatitude(null)
+                              setLongitude(null)
+                              setLocationLabel('')
+                            }}
+                          >
+                            Edit Location
+                          </button>
+                        ) : null}
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <label htmlFor="warehouse-location-search">Search your pickup address</label>
+                      <div className="warehouse-location-search">
+                        <input
+                          id="warehouse-location-search"
+                          value={locationSearchQuery}
+                          disabled={isWarehouseLocked}
+                          onChange={(event) => handleAddressLine1Change(event.target.value)}
+                          onKeyDown={(event) => {
+                            if (event.key === 'Enter') {
+                              event.preventDefault()
+                              void handleLocateFromAddress()
+                            }
+                          }}
+                          placeholder="Search building name, street, area or landmark"
+                          autoComplete="street-address"
+                        />
+                        <button
+                          type="button"
+                          aria-label="Search address location"
+                          disabled={isWarehouseLocked || addressLocateLoading}
+                          onClick={() => void handleLocateFromAddress()}
+                        >
+                          {addressLocateLoading ? '…' : '⌕'}
+                        </button>
+                      </div>
+                      {addressLineError ? <span className="warehouse-field-error">{addressLineError}</span> : null}
+                      <button
+                        type="button"
+                        className="warehouse-current-location-button"
+                        disabled={isWarehouseLocked || locationLoading || addressLocateLoading}
+                        onClick={() => void handleFetchCurrentLocation()}
+                      >
+                        <span aria-hidden="true">⌖</span>
+                        {locationLoading ? 'Getting your location...' : 'Use my current location'}
+                      </button>
+                    </>
                   )}
-                  {pincodeLoading ? <span className="warehouse-field-hint">Looking up city and state...</span> : null}
-                  {pincodeHint ? <span className="warehouse-field-error">{pincodeHint}</span> : null}
                 </div>
               )}
 
               {locationFetchError ? <p className="warehouse-location-error" role="alert">{locationFetchError}</p> : null}
               {locationNotice ? <p className="warehouse-location-notice">{locationNotice}</p> : null}
-              {locationLabel ? (
-                <div className="warehouse-location-confirmed">
-                  <span className="warehouse-location-confirmed__check" aria-hidden="true">✓</span>
-                  <span>{locationLabel}</span>
-                  <button
-                    type="button"
-                    disabled={isWarehouseLocked}
-                    onClick={() => {
-                      setLatitude(null)
-                      setLongitude(null)
-                      setLocationLabel('')
-                    }}
-                  >
-                    Change
-                  </button>
-                </div>
-              ) : null}
-
-              {locationSearchQuery.length < 3 && !locationLabel ? null : (
-                <div className="warehouse-location-fallback-grid">
-                  {!city ? (
-                    <label>
-                      City
-                      <input value={city} disabled={isWarehouseLocked} onChange={(event) => setCity(event.target.value)} />
-                    </label>
-                  ) : null}
-                  {!stateName ? (
-                    <label>
-                      State / Province
-                      <input value={stateName} disabled={isWarehouseLocked} onChange={(event) => setStateName(event.target.value)} />
-                    </label>
-                  ) : null}
-                  {!countryName ? (
-                    <label>
-                      Country
-                      <input value={countryName} disabled={isWarehouseLocked} onChange={(event) => setCountryName(event.target.value)} />
-                    </label>
-                  ) : null}
-                </div>
-              )}
             </section>
 
             <details className="warehouse-accordion">
@@ -763,6 +789,10 @@ export function SellerWarehousePage() {
         locationLabel={pendingLocation?.locationLabel ?? ''}
         latitude={pendingLocation?.latitude ?? 0}
         longitude={pendingLocation?.longitude ?? 0}
+        searchQuery={locationSearchQuery}
+        searching={addressLocateLoading}
+        onSearchQueryChange={setLocationSearchQuery}
+        onSearch={() => void handleLocateFromAddress()}
         onCancel={() => {
           setConfirmOpen(false)
           setPendingLocation(null)

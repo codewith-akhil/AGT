@@ -3745,6 +3745,137 @@
   letter-spacing: -0.02em;
 }
 
+.warehouse-confirmed-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.75fr);
+  align-items: start;
+  gap: 16px;
+  margin-top: 2px;
+}
+
+.warehouse-confirmed-fields {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.warehouse-confirmed-fields h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 2px;
+  color: #1b2230;
+  font-size: 15px;
+}
+
+.warehouse-confirmed-fields h3 span {
+  color: #6758d8;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.warehouse-confirmed-fields label {
+  display: grid;
+  gap: 6px;
+  color: #475365;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.warehouse-confirmed-fields input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #d8deea;
+  border-radius: 8px;
+  background: #fff;
+  color: #1d2736;
+  font: inherit;
+  font-size: 13px;
+}
+
+.warehouse-confirmed-fields__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.warehouse-confirmed-map {
+  min-width: 0;
+}
+
+.warehouse-confirmed-map .warehouse-map {
+  min-height: 260px;
+  height: 260px;
+  border-radius: 8px;
+}
+
+.warehouse-confirmed-map .warehouse-map iframe {
+  min-height: 260px;
+  height: 260px;
+}
+
+.warehouse-confirmed-map__tabs {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.warehouse-confirmed-map__tabs button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #d8deea;
+  background: #fff;
+  color: #475569;
+  font: inherit;
+  font-size: 12px;
+}
+
+.warehouse-confirmed-map__tabs button:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.warehouse-confirmed-map__tabs button:last-child {
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.warehouse-confirmed-map__tabs .warehouse-confirmed-map__tab--active {
+  background: #f1efff;
+  color: #5142c5;
+}
+
+.warehouse-edit-location {
+  display: block;
+  margin: 10px 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: #6758d8;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .warehouse-confirmed-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .warehouse-confirmed-fields__row {
+    grid-template-columns: 1fr;
+  }
+
+  .warehouse-confirmed-map .warehouse-map,
+  .warehouse-confirmed-map .warehouse-map iframe {
+    min-height: 220px;
+    height: 220px;
+  }
+}
+
 .warehouse-address-tags {
   display: flex;
   flex-wrap: wrap;
@@ -4128,6 +4259,37 @@
   color: #64748b;
   font-size: 24px;
   line-height: 1;
+}
+
+.warehouse-confirm-location__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  margin: 14px 20px 0;
+  padding: 0 12px;
+  border: 1px solid #d8dce6;
+  border-radius: 8px;
+  background: #fff;
+  color: #64748b;
+}
+
+.warehouse-confirm-location__search input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #1f2937;
+  font: inherit;
+  font-size: 13px;
+}
+
+.warehouse-confirm-location__search small {
+  white-space: nowrap;
+  color: #6758d8;
+  font-size: 11px;
 }
 
 .warehouse-confirm-location .warehouse-map {

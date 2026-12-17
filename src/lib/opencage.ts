@@ -38,7 +38,8 @@ type OpenCageResponse = {
 }
 
 function getOpenCageApiKey() {
-  return import.meta.env.VITE_OPENCAGE_API_KEY as string | undefined
+  const apiKey = import.meta.env.VITE_OPENCAGE_API_KEY as string | undefined
+  return apiKey?.trim() || undefined
 }
 
 function pickCity(components: OpenCageComponents) {
