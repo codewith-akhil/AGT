@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext'
 const sellerNavItems = [
   { label: 'Dashboard', to: '/seller/dashboard' },
   { label: 'Profile', to: '/seller/profile' },
+  { label: 'Products', to: '/seller/products/new/step/1' },
   { label: 'Orders', to: '/seller/orders' },
   { label: 'Wallet', to: '/seller/wallet' },
   { label: 'Help', to: '/seller/help' },
@@ -19,6 +20,7 @@ function resolveSellerPageTitle(pathname: string) {
   if (pathname === '/seller/warehouse') return 'Warehouse'
   if (pathname === '/seller/profile/bank-details') return 'Bank Details'
   if (pathname === '/seller/profile/tax-details') return 'Tax Details'
+  if (pathname.startsWith('/seller/products')) return 'Add product'
   if (/^\/seller\/orders\/\d+$/.test(pathname)) return 'Order details'
   if (pathname === '/seller/agreement') return 'Seller Agreement'
   if (pathname === '/seller/notifications') return 'Notifications'

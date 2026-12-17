@@ -14796,3 +14796,133 @@
     height: 240px;
   }
 }
+
+.seller-product-information {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+  padding: 18px;
+  border: 1px solid #e1e6ef;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.seller-product-information__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eef1f5;
+}
+
+.seller-product-information__header span {
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.seller-product-information__header h1 {
+  margin: 4px 0 0;
+  color: #111827;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.seller-product-information__header .seller-secondary-action {
+  margin-top: 0;
+}
+
+.seller-product-information__loading {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.seller-product-information__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.seller-product-information__form label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.seller-product-information__form input,
+.seller-product-information__form select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid #d6dee8;
+  border-radius: 7px;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+  font-size: 13px;
+}
+
+.seller-product-information__form input[readonly] {
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.seller-product-information__full,
+.seller-product-information__actions {
+  grid-column: 1 / -1;
+}
+
+.seller-product-information__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid #eef1f5;
+}
+
+.seller-product-information__actions button,
+.seller-product-information__header .seller-secondary-action {
+  min-height: 38px;
+  margin-top: 0;
+}
+
+@media (max-width: 680px) {
+  .seller-product-information {
+    padding: 14px;
+  }
+
+  .seller-product-information__header {
+    align-items: center;
+  }
+
+  .seller-product-information__form {
+    grid-template-columns: 1fr;
+  }
+
+  .seller-product-information__full,
+  .seller-product-information__actions {
+    grid-column: auto;
+  }
+
+  .seller-product-information__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .seller-product-information__actions button {
+    width: 100%;
+  }
+}

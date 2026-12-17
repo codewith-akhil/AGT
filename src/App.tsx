@@ -60,6 +60,7 @@ import { ReturnsPage } from './pages/ReturnsPage'
 import { SalePage } from './pages/SalePage'
 import { SearchResultsPage } from './pages/SearchResultsPage'
 import { SellerDashboardPage } from './pages/SellerDashboardPage'
+import { SellerProductInformationPage } from './pages/SellerProductInformationPage'
 import { SellerForgotOtpVerificationPage } from './pages/SellerForgotOtpVerificationPage'
 import { SellerForgotPasswordPage } from './pages/SellerForgotPasswordPage'
 import { SellerHelpPage } from './pages/SellerHelpPage'
@@ -197,6 +198,7 @@ function AppContent() {
                 <Route path="/seller/kyc" element={<SellerKycVerificationPage />} />
                 <Route path="/seller/kyc/step/:step" element={<SellerKycVerificationPage />} />
                 <Route path="/seller/warehouse" element={<SellerWarehousePage />} />
+                <Route path="/seller/products/new/step/1" element={<SellerProductInformationPage />} />
                 <Route path="/seller/orders" element={<SellerOrdersPage />} />
                 <Route path="/seller/orders/:orderId" element={<SellerOrderDetailPage />} />
                 <Route path="/seller/how-to-pack" element={<SellerHowToPackPage />} />
