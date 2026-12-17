@@ -405,12 +405,8 @@ export function SellerWarehousePage() {
     setIsWarehouseLocked(true)
     showSaveDialog(
       'Warehouse saved',
-      result.pickupSynced
-        ? 'Warehouse verified, saved, and synced to Shiprocket. Product listing is now unlocked.'
-        : result.pickupSyncMessage
-          ? `Warehouse saved. Product listing is now unlocked, but Shiprocket pickup sync is pending: ${result.pickupSyncMessage}`
-          : 'Warehouse saved. Product listing is now unlocked. Shiprocket pickup sync is pending.',
-      result.pickupSynced ? 'success' : 'error',
+      'Warehouse verified and saved. Product listing is now unlocked.',
+      'success',
     )
   }
 
@@ -438,6 +434,57 @@ export function SellerWarehousePage() {
             <Link to="/seller/kyc" className="seller-primary-action seller-profile-kyc-link">
               Open KYC verification
             </Link>
+          </section>
+        </SellerProfileSettingsLayout>
+      </SellerDashboardShell>
+    )
+  }
+
+  if (isWarehouseLocked) {
+    return (
+      <SellerDashboardShell>
+        <SellerProfileSettingsLayout activeSection="warehouse">
+          <section className="seller-verified-state" aria-label="Verified warehouse details">
+            <div className="seller-verified-state__banner">
+              <span className="seller-verified-state__check" aria-hidden="true">✓</span>
+              <div>
+                <h2>Warehouse Verified</h2>
+                <p>Your pickup address has been verified and saved.</p>
+              </div>
+              <strong className="seller-verified-state__badge">VERIFIED</strong>
+            </div>
+
+            <div className="seller-verified-state__grid">
+              <div className="seller-verified-details">
+                <article className="seller-verified-details-card">
+                  <h3>Pickup Address</h3>
+                  <dl>
+                    <div><dt>Address tag</dt><dd>{options.addressTags.find((tag) => String(tag.id) === addressTagId)?.label || '—'}</dd></div>
+                    <div><dt>Complete address</dt><dd>{addressLine1 || '—'}</dd></div>
+                    <div><dt>Landmark</dt><dd>{landmark || '—'}</dd></div>
+                    <div><dt>Pincode</dt><dd>{postalCode || '—'}</dd></div>
+                    <div><dt>City</dt><dd>{city || '—'}</dd></div>
+                    <div><dt>State</dt><dd>{stateName || '—'}</dd></div>
+                    <div><dt>Country</dt><dd>{countryName || '—'}</dd></div>
+                  </dl>
+                </article>
+
+                <article className="seller-verified-details-card">
+                  <h3>Primary Contact</h3>
+                  <dl>
+                    <div><dt>Name</dt><dd>{contactName || '—'}</dd></div>
+                    <div><dt>Email</dt><dd>{contactEmail || '—'}</dd></div>
+                    <div><dt>Mobile</dt><dd>{contactPhone || '—'}</dd></div>
+                    <div><dt>Role</dt><dd>{options.contactRoles.find((role) => String(role.id) === contactRoleId)?.label || '—'}</dd></div>
+                  </dl>
+                </article>
+              </div>
+
+              <div className="seller-verified-map">
+                <h3>Location</h3>
+                <WarehouseLocationMap latitude={latitude} longitude={longitude} locationLabel={locationLabel} />
+              </div>
+            </div>
           </section>
         </SellerProfileSettingsLayout>
       </SellerDashboardShell>

@@ -271,6 +271,48 @@ export function SellerKycVerificationPage() {
                 </div>
               ) : null}
 
+              {workflow?.kycStatus === 'approved' ? (
+                <section className="seller-verified-state" aria-label="Verified KYC details">
+                  <div className="seller-verified-state__banner">
+                    <span className="seller-verified-state__check" aria-hidden="true">✓</span>
+                    <div>
+                      <h2>KYC Verified</h2>
+                      <p>Your business information has been approved.</p>
+                    </div>
+                    <strong className="seller-verified-state__badge">VERIFIED</strong>
+                  </div>
+
+                  <div className="seller-verified-state__grid">
+                    <article className="seller-verified-details-card">
+                      <h3>Business Details</h3>
+                      <dl>
+                        <div><dt>Business name</dt><dd>{draft.businessName || '—'}</dd></div>
+                        <div><dt>Business type</dt><dd>{draft.businessType || '—'}</dd></div>
+                        <div><dt>Email</dt><dd>{draft.email || '—'}</dd></div>
+                      </dl>
+                    </article>
+
+                    <article className="seller-verified-details-card">
+                      <h3>Registered Address</h3>
+                      <address>
+                        {[draft.addressLine1, draft.addressLine2, draft.city, draft.stateProvince, draft.postalCode, draft.country]
+                          .filter(Boolean)
+                          .join(', ')}
+                      </address>
+                    </article>
+
+                    <article className="seller-verified-details-card seller-verified-details-card--document">
+                      <h3>Address Proof</h3>
+                      {document ? (
+                        <p>{document.fileName}</p>
+                      ) : (
+                        <p>No document name available.</p>
+                      )}
+                      <span>Verified document</span>
+                    </article>
+                  </div>
+                </section>
+              ) : (
               <KycWizardShell>
                 {currentStep === 1 ? (
                   <KycStepBusiness
@@ -301,6 +343,7 @@ export function SellerKycVerificationPage() {
                   />
                 )}
               </KycWizardShell>
+              )}
             </>
           )}
         </div>
