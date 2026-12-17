@@ -206,6 +206,12 @@ export function SellerWarehousePage() {
     setAddressLineError(validateWarehouseAddressLine1(value) ? '' : WAREHOUSE_ADDRESS_LINE_ERROR)
   }
 
+  const handleConfirmedAddressChange = (value: string) => {
+    if (isWarehouseLocked) return
+    setAddressLine1(value)
+    setAddressLineError(validateWarehouseAddressLine1(value) ? '' : WAREHOUSE_ADDRESS_LINE_ERROR)
+  }
+
   const applyDetectedLocation = (location: {
     latitude: number
     longitude: number
@@ -550,7 +556,7 @@ export function SellerWarehousePage() {
                             id="warehouse-address-line"
                             value={addressLine1}
                             disabled={isWarehouseLocked}
-                            onChange={(event) => handleAddressLine1Change(event.target.value)}
+                            onChange={(event) => handleConfirmedAddressChange(event.target.value)}
                             placeholder="House/Floor No., Building Name or Street"
                           />
                         </label>

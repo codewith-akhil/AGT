@@ -3939,6 +3939,20 @@
   accent-color: #6758d8;
 }
 
+.warehouse-weekday input,
+.warehouse-supplier-check input {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  max-width: 16px;
+  max-height: 16px;
+  margin: 0;
+  flex: 0 0 16px;
+  box-sizing: border-box;
+  padding: 0;
+}
+
 .warehouse-location-search {
   display: flex;
   min-height: 48px;
