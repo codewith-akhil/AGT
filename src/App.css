@@ -4178,6 +4178,20 @@
   font-size: 13px;
 }
 
+.warehouse-alternate-contact {
+  display: grid;
+  gap: 10px;
+  padding: 14px 0 4px;
+  border-top: 1px solid #edf0f5;
+}
+
+.warehouse-alternate-contact__heading h3 {
+  margin: 0;
+  color: #263144;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .warehouse-form-actions {
   display: flex;
   justify-content: flex-end;

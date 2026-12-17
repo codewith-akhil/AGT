@@ -54,6 +54,10 @@ export function SellerWarehousePage() {
   const [contactEmail, setContactEmail] = useState('')
   const [contactPhone, setContactPhone] = useState('')
   const [contactRoleId, setContactRoleId] = useState('')
+  const [alternateContactName, setAlternateContactName] = useState('')
+  const [alternateContactPhone, setAlternateContactPhone] = useState('')
+  const [alternateContactEmail, setAlternateContactEmail] = useState('')
+  const [alternateContactRoleId, setAlternateContactRoleId] = useState('')
   const [operationalDays, setOperationalDays] = useState<string[]>([])
   const [openingTime, setOpeningTime] = useState('')
   const [closingTime, setClosingTime] = useState('')
@@ -120,6 +124,10 @@ export function SellerWarehousePage() {
           setContactEmail(warehouse.contactEmail)
           setContactPhone(warehouse.contactPhone)
           setContactRoleId(warehouse.contactRoleId ? String(warehouse.contactRoleId) : '')
+          setAlternateContactName(warehouse.alternateContactName)
+          setAlternateContactPhone(warehouse.alternateContactPhone)
+          setAlternateContactEmail(warehouse.alternateContactEmail)
+          setAlternateContactRoleId(warehouse.alternateContactRoleId ? String(warehouse.alternateContactRoleId) : '')
           setOperationalDays(warehouse.operationalDays)
           setOpeningTime(warehouse.openingTime)
           setClosingTime(warehouse.closingTime)
@@ -366,6 +374,10 @@ export function SellerWarehousePage() {
       contactEmail,
       contactPhone,
       contactRoleId: Number(contactRoleId),
+      alternateContactName,
+      alternateContactPhone,
+      alternateContactEmail,
+      alternateContactRoleId: alternateContactRoleId ? Number(alternateContactRoleId) : null,
       operationalDays,
       openingTime,
       closingTime,
@@ -687,6 +699,58 @@ export function SellerWarehousePage() {
                     ))}
                   </select>
                 </label>
+              </div>
+              <div className="warehouse-alternate-contact">
+                <div className="warehouse-alternate-contact__heading">
+                  <h3>Alternate Pickup/RTO Coordinator (Optional)</h3>
+                </div>
+                <div className="warehouse-contact-grid">
+                  <label>
+                    Name
+                    <input
+                      value={alternateContactName}
+                      disabled={isWarehouseLocked}
+                      onChange={(event) => setAlternateContactName(event.target.value)}
+                      placeholder="Name of the alternate coordinator"
+                    />
+                  </label>
+                  <label>
+                    Alternate phone number
+                    <input
+                      value={alternateContactPhone}
+                      disabled={isWarehouseLocked}
+                      onChange={(event) => {
+                        const digits = event.target.value.replace(/\D/g, '')
+                        setAlternateContactPhone(isIndianSeller(sellerIsoAlpha2) ? digits.slice(0, 10) : digits.slice(0, 15))
+                      }}
+                      inputMode="numeric"
+                      placeholder="Enter 10 digit mobile number"
+                    />
+                  </label>
+                  <label>
+                    Email address
+                    <input
+                      type="email"
+                      value={alternateContactEmail}
+                      disabled={isWarehouseLocked}
+                      onChange={(event) => setAlternateContactEmail(event.target.value)}
+                      placeholder="alternate@email.com"
+                    />
+                  </label>
+                  <label>
+                    Role
+                    <select
+                      value={alternateContactRoleId}
+                      disabled={isWarehouseLocked}
+                      onChange={(event) => setAlternateContactRoleId(event.target.value)}
+                    >
+                      <option value="">Select role</option>
+                      {options.contactRoles.map((role) => (
+                        <option key={role.id} value={role.id}>{role.label}</option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
               </div>
             </details>
 

@@ -17,6 +17,10 @@ export type SellerWarehouse = {
   contactEmail: string
   contactPhone: string
   contactRoleId: number | null
+  alternateContactName: string
+  alternateContactPhone: string
+  alternateContactEmail: string
+  alternateContactRoleId: number | null
   operationalDays: string[]
   openingTime: string
   closingTime: string
@@ -42,6 +46,10 @@ export type SellerWarehouseInput = {
   contactEmail: string
   contactPhone: string
   contactRoleId: number
+  alternateContactName: string
+  alternateContactPhone: string
+  alternateContactEmail: string
+  alternateContactRoleId: number | null
   operationalDays: string[]
   openingTime: string
   closingTime: string
@@ -128,6 +136,26 @@ export function validateSellerWarehouseInput(
     return { ok: false, message: 'Select a contact role.' }
   }
 
+  if (
+    input.alternateContactName.trim() ||
+    input.alternateContactPhone.trim() ||
+    input.alternateContactEmail.trim() ||
+    input.alternateContactRoleId
+  ) {
+    if (!input.alternateContactName.trim()) {
+      return { ok: false, message: 'Alternate coordinator name is required when alternate contact details are provided.' }
+    }
+    if (!EMAIL_PATTERN.test(input.alternateContactEmail.trim())) {
+      return { ok: false, message: 'Enter a valid alternate coordinator email address.' }
+    }
+    if (!validateWarehouseContactPhone(input.alternateContactPhone, options?.sellerIsoAlpha2)) {
+      return { ok: false, message: 'Enter a valid alternate coordinator phone number.' }
+    }
+    if (!input.alternateContactRoleId) {
+      return { ok: false, message: 'Select an alternate coordinator role.' }
+    }
+  }
+
   if (input.operationalDays.length === 0) {
     return { ok: false, message: 'Select at least one operational day.' }
   }
@@ -176,6 +204,10 @@ export async function fetchSellerWarehouse(): Promise<SellerWarehouse | null> {
       contact_email,
       contact_phone,
       contact_role_id,
+      alternate_contact_name,
+      alternate_contact_phone,
+      alternate_contact_email,
+      alternate_contact_role_id,
       operational_days,
       opening_time,
       closing_time,
@@ -207,6 +239,10 @@ export async function fetchSellerWarehouse(): Promise<SellerWarehouse | null> {
     contactEmail: data.contact_email ?? '',
     contactPhone: data.contact_phone ?? '',
     contactRoleId: data.contact_role_id ?? null,
+    alternateContactName: data.alternate_contact_name ?? '',
+    alternateContactPhone: data.alternate_contact_phone ?? '',
+    alternateContactEmail: data.alternate_contact_email ?? '',
+    alternateContactRoleId: data.alternate_contact_role_id ?? null,
     operationalDays: Array.isArray(data.operational_days) ? data.operational_days.map(String) : [],
     openingTime: data.opening_time ? String(data.opening_time).slice(0, 5) : '',
     closingTime: data.closing_time ? String(data.closing_time).slice(0, 5) : '',
@@ -254,6 +290,10 @@ export async function saveSellerWarehouse(
       contact_email: input.contactEmail.trim().toLowerCase(),
       contact_phone: input.contactPhone.trim(),
       contact_role_id: input.contactRoleId,
+      alternate_contact_name: input.alternateContactName.trim() || null,
+      alternate_contact_phone: input.alternateContactPhone.trim() || null,
+      alternate_contact_email: input.alternateContactEmail.trim().toLowerCase() || null,
+      alternate_contact_role_id: input.alternateContactRoleId,
       operational_days: input.operationalDays,
       opening_time: input.openingTime,
       closing_time: input.closingTime,
