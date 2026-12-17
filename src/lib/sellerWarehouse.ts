@@ -59,7 +59,12 @@ export type SellerWarehouseInput = {
   shiprocketPickupLocationName: string
 }
 
-type MutationResult = { ok: true; warehouseId?: string } | { ok: false; message: string }
+type MutationResult = {
+  ok: true
+  warehouseId?: string
+  pickupSynced?: boolean
+  pickupSyncMessage?: string
+} | { ok: false; message: string }
 
 export const WAREHOUSE_ADDRESS_LINE_ERROR =
   'House no./Flat no./Building no./Road no. is required at the start of the address. Eg: 46/A1, AKHIL NIVAS, MANNUR, ...'
@@ -310,5 +315,26 @@ export async function saveSellerWarehouse(
     return { ok: false, message: error.message }
   }
 
-  return { ok: true, warehouseId: data?.warehouse_id ? String(data.warehouse_id) : undefined }
+  let pickupSynced = false
+  let pickupSyncMessage: string | undefined
+
+  const { data: syncData, error: syncError } = await supabase.functions.invoke(
+    'shiprocket-sync-pickup',
+    { body: { userId: user.id, provider: 'shiprocket' } },
+  )
+
+  if (!syncError && syncData?.ok === true) {
+    pickupSynced = true
+  } else if (syncError) {
+    pickupSyncMessage = syncError.message
+  } else if (syncData && typeof syncData === 'object' && 'error' in syncData) {
+    pickupSyncMessage = String(syncData.error)
+  }
+
+  return {
+    ok: true,
+    warehouseId: data?.warehouse_id ? String(data.warehouse_id) : undefined,
+    pickupSynced,
+    pickupSyncMessage,
+  }
 }

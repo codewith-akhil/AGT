@@ -405,8 +405,12 @@ export function SellerWarehousePage() {
     setIsWarehouseLocked(true)
     showSaveDialog(
       'Warehouse saved',
-      'Warehouse verified and saved. Product listing is now unlocked.',
-      'success',
+      result.pickupSynced
+        ? 'Warehouse verified, saved, and synced to Shiprocket. Product listing is now unlocked.'
+        : result.pickupSyncMessage
+          ? `Warehouse saved. Product listing is now unlocked, but Shiprocket pickup sync is pending: ${result.pickupSyncMessage}`
+          : 'Warehouse saved. Product listing is now unlocked. Shiprocket pickup sync is pending.',
+      result.pickupSynced ? 'success' : 'error',
     )
   }
 

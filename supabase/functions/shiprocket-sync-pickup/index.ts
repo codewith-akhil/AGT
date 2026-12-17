@@ -1,8 +1,8 @@
 import {
-  assertAdmin,
   corsHeaders,
   createAuthedSupabase,
   getShiprocketToken,
+  isAdminAccount,
   jsonResponse,
   loadShiprocketSettings,
   shiprocketRequest,
@@ -20,11 +20,13 @@ Deno.serve(async (req) => {
 
   try {
     const { user, serviceClient } = await createAuthedSupabase(req)
-    await assertAdmin(serviceClient, user.id)
-
     const body = await req.json() as SyncPickupRequest
     if (!body.userId) return jsonResponse({ error: 'userId is required.' }, 400)
     if (body.provider !== 'shiprocket') return jsonResponse({ error: 'Unsupported shipping provider.' }, 400)
+    const admin = await isAdminAccount(serviceClient, user.id)
+    if (!admin && body.userId !== user.id) {
+      return jsonResponse({ error: 'You can only sync your own warehouse pickup location.' }, 403)
+    }
 
     const { data: warehouse, error: warehouseError } = await serviceClient
       .from('seller_warehouses')
